@@ -72,6 +72,10 @@ When Lebo needs to access the internet/connected devices he must return home.
 
 He relies on his personal experience and past observations to make immediate decisions on water quality. 
 
+
+***
+
+
 Researcher: 
 
 Name: Jack Wilshere 
@@ -125,20 +129,10 @@ Non Goals:
 Does not need a very simplified interface designed only for non technical users 
 
 Does not rely only on basic ‘safe / unsafe’ indicators when analysis water conditions 
-
  
 
- 
+***
 
- 
-
- 
-
- 
-
- 
-
- 
 
 Public Health officer: 
 
@@ -210,7 +204,9 @@ I want the water monitoring interface to be readable in bright sunlight,
 
 so I can quickly check conditions without straining my eyes or misinterpreting data. 
 
- 
+
+***
+
 
 George Weah: 
 
@@ -228,10 +224,9 @@ I want check historical data and trends,
 
 so I can determine whether the increase is temporary, or a developing risk. 
 
- 
- 
 
- 
+***
+
 
 Jack Wilshere: 
 
@@ -247,17 +242,11 @@ When I am working with water monitoring data for research,
 I want to export datasets from the system, 
 so I can analyse the data further using external research tools. 
 
- 
 
- 
+***
 
-User Stories and Acceptance Criteria 
+### User Stories and Acceptance Criteria 
 
- 
-
- 
-
- 
 
 Jack Wilshere 
 
@@ -277,9 +266,7 @@ Given monitoring sites are displayed, When I select a specific monitoring site, 
 
 Given water quality readings are displayed, When I view the interface, Then text and data indicators meet WCAG 1.4.3 contrast guidelines to ensure readability 
 
- 
 
- 
 
 As an environmental researcher,  
 
@@ -333,14 +320,8 @@ Given filters are applied, When I export the dataset, Then the exported file con
 
 Given a dataset is exported, When I open the CSV file, Then it includes timestamps, site IDs, and measurement values 
 
- 
 
- 
-
- 
-
- 
-
+***
  
 
 Lebo Xhosa: 
