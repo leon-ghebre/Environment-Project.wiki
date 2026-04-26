@@ -11,3 +11,5 @@ GET /export | Jack Wilshere | Export filtered datasets as CSV | Downloads raw da
 GET /export | George Weah | Access data for reporting | Fragmented data across multiple systems
 
 explain each endpoint's design decision
+
+added two columns: sensor_fault and fault_reason to show sensor failures (outside of valid ranges) - evaluated that some sensor data will be faulty and allows us to be able to not include them with the reason why.
