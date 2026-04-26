@@ -56,4 +56,16 @@ Fields:
 
 # Updated Database Design
 
-### --- Add reasoning
+<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/df7e1720-c6fd-4f13-81bd-01177dd8fb40" />
+
+## Added:
+* sensor_fault (boolean, default = false) : Indicates whether there is a faulty sensor
+* fault_reason (varchar) : Explains the reason for the fault
+
+
+> Whilst writing code for validation on the database, I realised that even if one field had been transmitted wrong or was faulty, it would basically invalidate the whole row. For example, if the pH sensor was faulty and returned 99, in the original database design it would pretty much mean the whole row sample would have to be discarded, even if everything else was working perfectly. I realised this would be a waste of data and so decided to add two extra fields, sensor_fault and fault_reason, which would allow, if a fault occured, the row of data to be kept but marked as a fault with the reason. This will allow faulty data to be skipped over when it comes to graph visualisation, however the raw data kept ready for CSV exportations, for a researcher like Jack Wilshere to download and be able to see any faults and why. 
+
+## Edited:
+* status (varchar, not null)
+
+> Made status not null as no matter what it should be of normal, warning or critical
