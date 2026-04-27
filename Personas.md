@@ -44,88 +44,87 @@ Outcome: Lebo will be able to protect crops, livestock and income.
 
 ### Constraints: 
 
-As a farmer, Lebo is outdoors often and exposed to glare, this means he must operate devices in bright sunlight. 
+* As a farmer, Lebo is outdoors often and exposed to glare, this means he must operate devices in bright sunlight. 
 
-There is limited connectivity in the field and he’s not a tech native. 
+* There is limited connectivity in the field and he’s not a tech native. 
 
-Decisions must be made quickly to prevent crop damage. 
+* Decisions must be made quickly to prevent crop damage. 
 
 
 ### Non-goals: 
 
-Does not need complex analytics dashboards for research purposes. 
+* Does not need complex analytics dashboards for research purposes. 
 
-Does not require social sharing of water data 
+* Does not require social sharing of water data 
 
-Is not interested in learning advanced programming or statistical modelling. 
+* Is not interested in learning advanced programming or statistical modelling. 
 
-Current Workarounds: 
+**Current Workarounds: **
 
-When Lebo needs to access the internet/connected devices he must return home. 
+* When Lebo needs to access the internet/connected devices he must return home. 
 
-He relies on his personal experience and past observations to make immediate decisions on water quality. 
-
+* He relies on his personal experience and past observations to make immediate decisions on water quality. 
 
 
 ## Jack Wilshere 
 
-Age: 31 
+* Age: 31 
 
-Role: Environmental Scientist 
+* Role: Environmental Scientist 
 
-Environment: Works at a UK university and collaborates with international projects studying water conditions in rural regions of South Africa. Most of his work involves analysing monitoring data from multiple sites remotely, investigating unusual readings, and identifying long-term environmental trends across different locations. 
+* Environment: Works at a UK university and collaborates with international projects studying water conditions in rural regions of South Africa. Most of his work involves analysing monitoring data from multiple sites remotely, investigating unusual readings, and identifying long-term environmental trends across different locations. 
 
-Demographic: Highly educated with a PhD in environmental sciences. Technically skilled and comfortable working with and interpreting raw data readings but values tools that make it easier to visualise patterns and detect anomalies.  
+* Demographic: Highly educated with a PhD in environmental sciences. Technically skilled and comfortable working with and interpreting raw data readings but values tools that make it easier to visualise patterns and detect anomalies.  
 
-Trigger: Uses the system to monitor water quality readings from research sites and investigate unusual values or long term trends across sites 
+* Trigger: Uses the system to monitor water quality readings from research sites and investigate unusual values or long term trends across sites 
 
 ### Pain Points 
 
-Monitoring data from different sites is often stored across multiple files or systems, making it difficult for him to quickly access and compare locations when analysing trends 
+* Monitoring data from different sites is often stored across multiple files or systems, making it difficult for him to quickly access and compare locations when analysing trends 
 
-Large datasets collected over long periods can be difficult to interpret, and analysing water quality patterns manually without clear visualisations can be time consuming 
+* Large datasets collected over long periods can be difficult to interpret, and analysing water quality patterns manually without clear visualisations can be time consuming 
 
-When working with large datasets, it can be difficult to quickly filter data by location, time period, or sensor type when trying to investigate specific environmental patterns 
+* When working with large datasets, it can be difficult to quickly filter data by location, time period, or sensor type when trying to investigate specific environmental patterns 
 
-He currently downloads datasets and analyses them using external data analysis tools, but this often requires manually filtering and reorganising the data before he can begin analysing trends across sites which isn't efficient 
+* He currently downloads datasets and analyses them using external data analysis tools, but this often requires manually filtering and reorganising the data before he can begin analysing trends across sites which isn't efficient 
 
 ### Goals and Successes:
 
 Primary Goal: To efficiently analyse water quality data from multiple monitoring sites in order to identify environmental trends and potential issues 
 
-Success Signals: 
+**Success Signals: **
 
-Being able to quickly view and compare water quality readings across different monitoring sites 
+* Being able to quickly view and compare water quality readings across different monitoring sites 
 
-Easily filtering data by location, time period, or sensor type when investigating specific patterns 
+* Easily filtering data by location, time period, or sensor type when investigating specific patterns 
 
-Accessing and exporting relevant datasets for further analysis without needing to manually reorganise the data 
+* Accessing and exporting relevant datasets for further analysis without needing to manually reorganise the data 
 
 
 ### Constraints and Non Goals:
 
 ### Constraints: 
 
-Works remotely as he cannot directly visit the monitoring sites 
+* Works remotely as he cannot directly visit the monitoring sites 
 
-Needs access to detailed datasets for analysis 
+* Needs access to detailed datasets for analysis 
 
 ### Non Goals: 
 
-Does not need a very simplified interface designed only for non technical users 
+* Does not need a very simplified interface designed only for non technical users 
 
-Does not rely only on basic ‘safe / unsafe’ indicators when analysis water conditions 
+* Does not rely only on basic ‘safe / unsafe’ indicators when analysis water conditions 
  
 
 ## George Weah 
 
-Age:38 
+* Age:38 
 
-Role: Public Health officer 
+* Role: Public Health officer 
 
-Environment: works in multiple regions, aims are to prevent disease outbreaks linked to water Track contamination risks. Needs to be able to spot warning signs early, and to be able to analyse trends. 
+* Environment: works in multiple regions, aims are to prevent disease outbreaks linked to water Track contamination risks. Needs to be able to spot warning signs early, and to be able to analyse trends. 
 
-Demographic: Highly educated with a degree. used to using digital dashboards and data visualisation tools to interpret environmental monitoring data. Often works under time pressure when responding to potential health risks- needs clear and reliable information to her make quick decisions. 
+* Demographic: Highly educated with a degree. used to using digital dashboards and data visualisation tools to interpret environmental monitoring data. Often works under time pressure when responding to potential health risks- needs clear and reliable information to her make quick decisions. 
 
 Trigger: 
 
@@ -166,6 +165,7 @@ I want to quickly know if the water is safe for irrigation and livestock,
 
 so I can decide whether to continue using it or take immediate protective actions. 
 
+***
 
 When I am out in the field with no stable cellular data connection: 
 
@@ -173,6 +173,7 @@ I want to be able to access water quality information offline or through low ban
 
 so I can still make informed decisions without returning to the farmhouse. 
 
+***
 
 When crops show signs of stress or disease: 
 
@@ -180,6 +181,7 @@ I want to understand whether it could be linked to water quality changes,
 
 so I can take corrective measures to protect my yield. 
 
+***
 
 When dealing with screen glare outdoors: 
 
@@ -187,6 +189,7 @@ I want the water monitoring interface to be readable in bright sunlight,
 
 so I can quickly check conditions without straining my eyes or misinterpreting data. 
 
+***
 
 ### George Weah: 
 
@@ -196,6 +199,7 @@ I want to quickly be able to see abnormalities,
 
 so I can identify potential outbreaks early. 
 
+***
  
 When I notice a contamination indicator rising in a region, 
 
@@ -203,6 +207,7 @@ I want check historical data and trends,
 
 so I can determine whether the increase is temporary, or a developing risk. 
 
+***
 
 ### Jack Wilshere: 
 
