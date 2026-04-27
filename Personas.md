@@ -2,34 +2,34 @@
 
 ## Lebo Xhosa 
 
-Age: 52 
+* Age: 52 
 
-Role: Farm owner in Limpopo 
+* Role: Farm owner in Limpopo 
 
-Environment: Remote agricultural land in the Limpopo River basin. The farm has multiple water sources (boreholes and river extraction points) located several kilometres apart. He has a stable connection inside his house but out on the field there is no stable or existent cellular data connection. Lebo is often outdoors and dealing with a glare on his screen. 
+* Environment: Remote agricultural land in the Limpopo River basin. The farm has multiple water sources (boreholes and river extraction points) located several kilometres apart. He has a stable connection inside his house but out on the field there is no stable or existent cellular data connection. Lebo is often outdoors and dealing with a glare on his screen. 
 
-Demographic: Speaks Sepedi and English. Manages a medium-scale commercial enterprise that employs 15 local workers. His livelihood is entirely dependent on the seasonal success of his crops. Holds a Diploma in Agricultural Management; highly knowledgeable about soil science but not a "tech native”. 
+* Demographic: Speaks Sepedi and English. Manages a medium-scale commercial enterprise that employs 15 local workers. His livelihood is entirely dependent on the seasonal success of his crops. Holds a Diploma in Agricultural Management; highly knowledgeable about soil science but not a "tech native”. 
 
-Trigger: A sudden change in the visual appearance and smell of the river water. 
+* Trigger: A sudden change in the visual appearance and smell of the river water. 
 
 ### Pain Points: 
 
-Any sudden water changes require immediate attention, but connectivity is poor in the field. 
+* Any sudden water changes require immediate attention, but connectivity is poor in the field. 
 
-There are multiple water sources that are spread out; physically checking each one is time consuming. 
+* There are multiple water sources that are spread out; physically checking each one is time consuming. 
 
-The outdoor screen glare makes device use difficult. 
+* The outdoor screen glare makes device use difficult. 
 
-He needs simple reliable information; complex apps or data visualisation would be confusing. 
+* He needs simple reliable information; complex apps or data visualisation would be confusing. 
 
-Crop success is seasonal so poor water decisions have high stakes. 
+* Crop success is seasonal so poor water decisions have high stakes. 
 
 
 ### Goals and Successes: 
 
 Primary goal: Lebo is able to identify unsafe water sources quickly 
 
-Success Signal: He is able to detect changes and mark sources as safe/unsafe within minutes without error. 
+* Success Signal: He is able to detect changes and mark sources as safe/unsafe within minutes without error. 
 
 Secondary Goal: He can monitor multiple water sources efficiently. 
 
