@@ -215,14 +215,19 @@ When I am analysing water quality data from multiple monitoring sites,
 I want to compare readings across different locations, 
 so I can identify environmental patterns or differences between sites. 
 
+***
+
 When I see an unexpected change in the water quality readings, 
 I want to check the historical data for that site, 
 so I can understand whether it’s a short-term fluctuation or a developing trend. 
+
+***
 
 When I am working with water monitoring data for research, 
 I want to export datasets from the system, 
 so I can analyse the data further using external research tools. 
 
+***
 
 ## User Stories and Acceptance Criteria 
 
@@ -235,7 +240,7 @@ I can view water quality readings from multiple monitoring sites
 So that I can analyse environmental conditions across different locations 
 
  
-Acceptance Criteria: 
+**Acceptance Criteria: **
 
 Given monitoring data exists for multiple sites, When I open the dashboard, Then I can see all the latest water quality readings for each monitoring site 
 
@@ -243,6 +248,7 @@ Given monitoring sites are displayed, When I select a specific monitoring site, 
 
 Given water quality readings are displayed, When I view the interface, Then text and data indicators meet WCAG 1.4.3 contrast guidelines to ensure readability 
 
+***
 
 As an environmental researcher,  
 
@@ -250,8 +256,7 @@ I can filter water quality data by location and date range,
 
 So that I can focus on the specific datasets relevant to my research 
 
-
-Acceptance Criteria: 
+**Acceptance Criteria: **
 
 Given monitoring data exists, When I apply a date range filter, Then only readings  from the selected time period are displayed 
 
@@ -259,6 +264,7 @@ Given monitoring data exists, When I apply a site filter, Then only readings fro
 
 Given filters are applied, When no readings match the selected filters, Then I am shown a message indicating there is no data available 
 
+***
 
 As an environmental researcher, 
 
@@ -267,24 +273,23 @@ I can view trend charts of water quality measurements over time
 So that I can identify long term environmental patterns 
 
 
-Acceptance Criteria: 
+**Acceptance Criteria: **
 
 Given historical monitoring data exists, When I select a measurement type, Then the system displays a trend chart showing values over time 
 
 Given a monitoring site is selected, When I view a trend chart, Then the chart displays readings associated with that site 
 
 Given a chart is displayed, When I hover over a data point, Then the timestamp and measurement value are shown 
-
  
+***
+
 As an environmental researcher 
 
 I can export monitoring datasets from the system 
 
 So that I can analyse the data further using external research tools 
 
- 
-
-Acceptance Criteria: 
+**Acceptance Criteria: **
 
 Given monitoring data is available, When I choose to export the dataset, Then the system downloads the data as a CSV file 
 
@@ -292,6 +297,7 @@ Given filters are applied, When I export the dataset, Then the exported file con
 
 Given a dataset is exported, When I open the CSV file, Then it includes timestamps, site IDs, and measurement values 
 
+***
 
 ### Lebo Xhosa: 
 
@@ -301,8 +307,7 @@ I want to access a high-visibility mode with large text and high-contrast colour
 
 So that I can read water data quality without straining my eyes or moving to the shade. 
 
- 
-Acceptance Criteria:  
+**Acceptance Criteria:  **
 
 The UI must meet WCAG AAA contrast ratios (at least 7:1). 
 
@@ -310,6 +315,7 @@ Critical status (Safe/Unsafe) must be identifiable by both colour and icons (E.g
 
 Buttons must have a minimum of 44x44 pixels for easy use whilst moving. 
 
+***
 
 As a farmer in a remote area with spotty cellular data, 
 
@@ -317,8 +323,7 @@ I want the application to store the most recent water readings locally on my dev
 
 So that I can check the status of my water sources even when I am out of range of the house Wi-Fi. 
 
- 
-Acceptance Criteria: 
+**Acceptance Criteria: **
 
 The app uses service workers/ local storage to cache the last 5 readings for each source. 
 
@@ -326,15 +331,15 @@ A “Last Updated” timestamp is clearly visible so he knows how old the data i
 
 An offline indicator icon appears when there is no connection. 
 
- 
+***
+
 As a non-tech native managing a busy farm, 
 
 I want a simple dashboard that shows a green or red status for each water source, 
 
 So that I don’t have to interpret complex chemical data to know if I can irrigate my crops. 
 
-
-Acceptance Criteria: 
+**Acceptance Criteria: **
 
 - The home screen lists all water sources 
 
@@ -342,6 +347,7 @@ Acceptance Criteria:
 
 - Clicking a source provides a one sentence explanation of why it’s unsafe (e.g. “High turbidity”) 
 
+***
 
 Proactive Visual Alerts 
 
@@ -352,7 +358,7 @@ I want the app to display a prominent warning notification if a sensor detects a
 So that I can stop river extraction before the water reaches my crop or livestock. 
 
 
-Acceptance Criteria: 
+**Acceptance Criteria: **
 
 Warning must appear at the top of the app in a “Warning” banner. 
 
