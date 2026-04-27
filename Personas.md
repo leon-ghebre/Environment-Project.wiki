@@ -231,7 +231,6 @@ I can view water quality readings from multiple monitoring sites
 So that I can analyse environmental conditions across different locations 
 
  
-
 Acceptance Criteria: 
 
 Given monitoring data exists for multiple sites, When I open the dashboard, Then I can see all the latest water quality readings for each monitoring site 
