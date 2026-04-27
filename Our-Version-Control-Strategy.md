@@ -9,12 +9,12 @@ main
     ├── frontend/feature/issue-N-description
     └── frontend/bugfix/issue-N-description
 ```
-Main - Production ready code only - we never commit to it directly - it only receives merges from backend and frontend when fully tested.
-backend - Integrated backend code that receives merges from backend feature branches via peer reviewed pull requests.
-frontend - Integrated frontend code that receives merges from frontend feature branches via the same peer reviewed pull requests.
-backend/feature/issue-N-description - Individual backend features - one branch per github issue
-backend/bugfix/issue-N-description - Bug fixes that are found during testinng
-frontend/feature/issue-N-description - Individual frontend features - one branch per github issue
+* Main - Production ready code only - we never commit to it directly - it only receives merges from backend and frontend when fully tested.
+* backend - Integrated backend code that receives merges from backend feature branches via peer reviewed pull requests.
+* frontend - Integrated frontend code that receives merges from frontend feature branches via the same peer reviewed pull requests.
+* backend/feature/issue-N-description - Individual backend features - one branch per github issue
+* backend/bugfix/issue-N-description - Bug fixes that are found during testinng
+* frontend/feature/issue-N-description - Individual frontend features - one branch per github issue
 
 ## Rules
 * Never commit directly to main - all work happens on feature branches so that incomplete/broken code never reaches shared integration branches
