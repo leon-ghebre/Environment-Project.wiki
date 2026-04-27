@@ -1,4 +1,4 @@
-### # **Personas: **
+# Personas
 
 ***
 
