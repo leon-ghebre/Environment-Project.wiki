@@ -33,14 +33,13 @@ Primary goal: Lebo is able to identify unsafe water sources quickly
 
 Secondary Goal: He can monitor multiple water sources efficiently. 
 
-Success Signal: He is able to compare historic trends and current readings to prioritise irrigation and livestock use. 
+* Success Signal: He is able to compare historic trends and current readings to prioritise irrigation and livestock use. 
 
 Outcome: Lebo will be able to protect crops, livestock and income. 
 
-Success Signal: The health of his crops remains stable; with minimal crop loss as a result of water related issues. 
+* Success Signal: The health of his crops remains stable; with minimal crop loss as a result of water related issues. 
 
  
-
 ### Constraints and non-goals: 
 
 ### Constraints: 
