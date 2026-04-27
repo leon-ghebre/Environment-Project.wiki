@@ -3,7 +3,7 @@
 * Functions: snake_case (e.g. filter_water_data(), get_trends())
 * Constants: UPPER_SNAKE_CASE (e.g. MAX_EXPORT_ROWS)
 * Classes: PascalCase (e.g. WATERQUALITYFilter)
-* Files: snake_case (e.g. water_quality.py)
+* Files: snake_case (e.g. water_quality.py) - exceptions: ".pre-commit-config.yaml" as hyphens are mandates by the pre-commit tool.
 
 ## **Docstring Format**
 We are using Google style docstrings - this is because they're more compact that numpy style and more structured than plain docstrings since the explicit args/returns/raises sections immediately clarifies what the function expects and produces to anyone reading the code. 
