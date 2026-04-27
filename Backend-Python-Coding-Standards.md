@@ -14,7 +14,7 @@ Every file, class and function must have a docstring.
 
 For functions:
 1. Description of file/class/function
-2. Args: {argument list in dictionary format with arguments as key and description as value (no curly braces needed)}
+2. Parameters: {parameter list in dictionary format with arguments as key and description as value (no curly braces needed)}
 3. Returns: description of what is returned
 4. Raises: error name and explanation.
 
