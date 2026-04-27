@@ -1,10 +1,6 @@
 # Personas
 
-***
-
-# **Farmer:  **
-
-Name: Lebo Xhosa 
+## Lebo Xhosa 
 
 Age: 52 
 
@@ -16,7 +12,7 @@ Demographic: Speaks Sepedi and English. Manages a medium-scale commercial enterp
 
 Trigger: A sudden change in the visual appearance and smell of the river water. 
 
-Pain Points: 
+### Pain Points: 
 
 Any sudden water changes require immediate attention, but connectivity is poor in the field. 
 
@@ -28,9 +24,8 @@ He needs simple reliable information; complex apps or data visualisation would b
 
 Crop success is seasonal so poor water decisions have high stakes. 
 
- 
 
-Goals and Successes: 
+### Goals and Successes: 
 
 Primary goal: Lebo is able to identify unsafe water sources quickly 
 
@@ -46,9 +41,9 @@ Success Signal: The health of his crops remains stable; with minimal crop loss a
 
  
 
-Constraints and non-goals: 
+### Constraints and non-goals: 
 
-Constraints: 
+### Constraints: 
 
 As a farmer, Lebo is outdoors often and exposed to glare, this means he must operate devices in bright sunlight. 
 
@@ -56,9 +51,8 @@ There is limited connectivity in the field and he’s not a tech native.
 
 Decisions must be made quickly to prevent crop damage. 
 
- 
 
-Non-goals: 
+### Non-goals: 
 
 Does not need complex analytics dashboards for research purposes. 
 
@@ -73,12 +67,8 @@ When Lebo needs to access the internet/connected devices he must return home.
 He relies on his personal experience and past observations to make immediate decisions on water quality. 
 
 
-***
 
-
-Researcher: 
-
-Name: Jack Wilshere 
+## Jack Wilshere 
 
 Age: 31 
 
