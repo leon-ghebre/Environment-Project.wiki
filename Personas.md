@@ -80,7 +80,7 @@ Demographic: Highly educated with a PhD in environmental sciences. Technically s
 
 Trigger: Uses the system to monitor water quality readings from research sites and investigate unusual values or long term trends across sites 
 
-Pain Points 
+### Pain Points 
 
 Monitoring data from different sites is often stored across multiple files or systems, making it difficult for him to quickly access and compare locations when analysing trends 
 
@@ -88,11 +88,9 @@ Large datasets collected over long periods can be difficult to interpret, and an
 
 When working with large datasets, it can be difficult to quickly filter data by location, time period, or sensor type when trying to investigate specific environmental patterns 
 
- 
-
 He currently downloads datasets and analyses them using external data analysis tools, but this often requires manually filtering and reorganising the data before he can begin analysing trends across sites which isn't efficient 
 
-Goals and Successes 
+### Goals and Successes:
 
 Primary Goal: To efficiently analyse water quality data from multiple monitoring sites in order to identify environmental trends and potential issues 
 
@@ -104,29 +102,23 @@ Easily filtering data by location, time period, or sensor type when investigatin
 
 Accessing and exporting relevant datasets for further analysis without needing to manually reorganise the data 
 
- 
 
-Constraints and Non Goals 
+### Constraints and Non Goals:
 
-Constraints: 
+### Constraints: 
 
 Works remotely as he cannot directly visit the monitoring sites 
 
 Needs access to detailed datasets for analysis 
 
-Non Goals: 
+### Non Goals: 
 
 Does not need a very simplified interface designed only for non technical users 
 
 Does not rely only on basic ‘safe / unsafe’ indicators when analysis water conditions 
  
 
-***
-
-
-Public Health officer: 
-
-Name: George Weah 
+## George Weah 
 
 Age:38 
 
@@ -136,11 +128,11 @@ Environment: works in multiple regions, aims are to prevent disease outbreaks li
 
 Demographic: Highly educated with a degree. used to using digital dashboards and data visualisation tools to interpret environmental monitoring data. Often works under time pressure when responding to potential health risks- needs clear and reliable information to her make quick decisions. 
 
-Trigger 
+Trigger: 
 
 A sudden abnormal reading in water quality indicators such as bacterial contamination or chemical pollutants. 
 
-Pain Points 
+### Pain Points: 
 
 - Identifying early warning signs of contamination can be difficult when large datasets lack clear visualisation. 
 
@@ -150,7 +142,7 @@ Pain Points
 
 - Time pressure when responding to potential health risks requires fast access to clear and reliable information. 
 
-Goals and Successes 
+### Goals and Successes: 
 
 To detect potential water contamination risks early and prevent disease outbreaks by analysing water quality data across multiple regions. 
 
@@ -164,11 +156,10 @@ Success Signals:
 
 - Making timely decisions that help prevent public health risks 
 
- 
 
-Job stories: 
+## Job stories: 
 
-Lebo Xhosa: 
+### Lebo Xhosa: 
 
 When I notice a sudden change in the river water: 
 
@@ -176,17 +167,20 @@ I want to quickly know if the water is safe for irrigation and livestock,
 
 so I can decide whether to continue using it or take immediate protective actions. 
 
+
 When I am out in the field with no stable cellular data connection: 
 
 I want to be able to access water quality information offline or through low bandwidth updates, 
 
 so I can still make informed decisions without returning to the farmhouse. 
 
+
 When crops show signs of stress or disease: 
 
 I want to understand whether it could be linked to water quality changes, 
 
 so I can take corrective measures to protect my yield. 
+
 
 When dealing with screen glare outdoors: 
 
@@ -195,10 +189,7 @@ I want the water monitoring interface to be readable in bright sunlight,
 so I can quickly check conditions without straining my eyes or misinterpreting data. 
 
 
-***
-
-
-George Weah: 
+### George Weah: 
 
 When monitoring water quality data, 
 
@@ -207,7 +198,6 @@ I want to quickly be able to see abnormalities,
 so I can identify potential outbreaks early. 
 
  
-
 When I notice a contamination indicator rising in a region, 
 
 I want check historical data and trends, 
@@ -215,10 +205,7 @@ I want check historical data and trends,
 so I can determine whether the increase is temporary, or a developing risk. 
 
 
-***
-
-
-Jack Wilshere: 
+### Jack Wilshere: 
 
 When I am analysing water quality data from multiple monitoring sites, 
 I want to compare readings across different locations, 
@@ -233,12 +220,9 @@ I want to export datasets from the system,
 so I can analyse the data further using external research tools. 
 
 
-***
+## User Stories and Acceptance Criteria 
 
-### User Stories and Acceptance Criteria 
-
-
-Jack Wilshere 
+### Jack Wilshere 
 
 As an environmental researcher, 
 
@@ -257,14 +241,12 @@ Given monitoring sites are displayed, When I select a specific monitoring site, 
 Given water quality readings are displayed, When I view the interface, Then text and data indicators meet WCAG 1.4.3 contrast guidelines to ensure readability 
 
 
-
 As an environmental researcher,  
 
 I can filter water quality data by location and date range, 
 
 So that I can focus on the specific datasets relevant to my research 
 
- 
 
 Acceptance Criteria: 
 
@@ -274,7 +256,6 @@ Given monitoring data exists, When I apply a site filter, Then only readings fro
 
 Given filters are applied, When no readings match the selected filters, Then I am shown a message indicating there is no data available 
 
- 
 
 As an environmental researcher, 
 
@@ -282,7 +263,6 @@ I can view trend charts of water quality measurements over time
 
 So that I can identify long term environmental patterns 
 
- 
 
 Acceptance Criteria: 
 
@@ -293,7 +273,6 @@ Given a monitoring site is selected, When I view a trend chart, Then the chart d
 Given a chart is displayed, When I hover over a data point, Then the timestamp and measurement value are shown 
 
  
-
 As an environmental researcher 
 
 I can export monitoring datasets from the system 
@@ -311,10 +290,7 @@ Given filters are applied, When I export the dataset, Then the exported file con
 Given a dataset is exported, When I open the CSV file, Then it includes timestamps, site IDs, and measurement values 
 
 
-***
- 
-
-Lebo Xhosa: 
+### Lebo Xhosa: 
 
 As a farmer working in bright sunlight, 
 
@@ -323,7 +299,6 @@ I want to access a high-visibility mode with large text and high-contrast colour
 So that I can read water data quality without straining my eyes or moving to the shade. 
 
  
-
 Acceptance Criteria:  
 
 The UI must meet WCAG AAA contrast ratios (at least 7:1). 
@@ -332,7 +307,6 @@ Critical status (Safe/Unsafe) must be identifiable by both colour and icons (E.g
 
 Buttons must have a minimum of 44x44 pixels for easy use whilst moving. 
 
- 
 
 As a farmer in a remote area with spotty cellular data, 
 
@@ -341,7 +315,6 @@ I want the application to store the most recent water readings locally on my dev
 So that I can check the status of my water sources even when I am out of range of the house Wi-Fi. 
 
  
-
 Acceptance Criteria: 
 
 The app uses service workers/ local storage to cache the last 5 readings for each source. 
@@ -351,12 +324,12 @@ A “Last Updated” timestamp is clearly visible so he knows how old the data i
 An offline indicator icon appears when there is no connection. 
 
  
-
 As a non-tech native managing a busy farm, 
 
 I want a simple dashboard that shows a green or red status for each water source, 
 
 So that I don’t have to interpret complex chemical data to know if I can irrigate my crops. 
+
 
 Acceptance Criteria: 
 
@@ -366,7 +339,6 @@ Acceptance Criteria:
 
 - Clicking a source provides a one sentence explanation of why it’s unsafe (e.g. “High turbidity”) 
 
- 
 
 Proactive Visual Alerts 
 
@@ -376,7 +348,6 @@ I want the app to display a prominent warning notification if a sensor detects a
 
 So that I can stop river extraction before the water reaches my crop or livestock. 
 
- 
 
 Acceptance Criteria: 
 
