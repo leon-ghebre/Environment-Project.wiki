@@ -16,20 +16,20 @@ backend/feature/issue-N-description - Individual backend features - one branch p
 backend/bugfix/issue-N-description - Bug fixes that are found during testinng
 frontend/feature/issue-N-description - Individual frontend features - one branch per github issue
 
-**## Rules**
+## Rules
 * Never commit directly to main - all work happens on feature branches so that incomplete/broken code never reaches shared integration branches
 * Every feature branch must reference a github issue number
 * Pull requests require one approval from another team member before merging to ensure code is reviewed before being integrated.
 * Pull requests into main require all tests passing.
 
-**## Branch Naming Convention**
+## Branch Naming Convention
 The format is as follows: team/type/issue-N-short-description
 * team: backend/frontend
 * type: feature for a new functionality or bugfix for fixes
 * issue-N: the github issue number this branch implements
 * short-description: 2-4 words describing task
 
-**## Commit Message Convention:**
+## Commit Message Convention:
 The format is as follows: type: short description - closes #N
 Types:
 * feat - adding new function
