@@ -1,4 +1,6 @@
-**## Branch Structure**
+
+## Branch Structure
+
 main
 ├── backend
 │   ├── backend/feature/issue-N-description
