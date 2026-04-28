@@ -233,6 +233,8 @@ so I can analyse the data further using external research tools.
 
 ### Jack Wilshere 
 
+**US-01: View Multiple monitoring sites**
+
 As an environmental researcher, 
 
 I can view water quality readings from multiple monitoring sites 
@@ -250,6 +252,8 @@ So that I can analyse environmental conditions across different locations
 
 ***
 
+**US-02: Filter data by location and date range**
+
 As an environmental researcher,  
 
 I can filter water quality data by location and date range, 
@@ -265,6 +269,7 @@ So that I can focus on the specific datasets relevant to my research
 * Given filters are applied, When no readings match the selected filters, Then I am shown a message indicating there is no data available 
 
 ***
+**US-03: View trend charts over time**
 
 As an environmental researcher, 
 
@@ -282,6 +287,7 @@ So that I can identify long term environmental patterns
 * Given a chart is displayed, When I hover over a data point, Then the timestamp and measurement value are shown 
  
 ***
+**US-04: Export monitoring datasets**
 
 As an environmental researcher 
 
@@ -301,6 +307,8 @@ So that I can analyse the data further using external research tools
 
 ### Lebo Xhosa: 
 
+**US-05: High visibility interface**
+
 As a farmer working in bright sunlight, 
 
 I want to access a high-visibility mode with large text and high-contrast colours, 
@@ -316,6 +324,8 @@ So that I can read water data quality without straining my eyes or moving to the
 * Buttons must have a minimum of 44x44 pixels for easy use whilst moving. 
 
 ***
+
+**US-06: Offline access to water data**
 
 As a farmer in a remote area with spotty cellular data, 
 
@@ -333,6 +343,8 @@ So that I can check the status of my water sources even when I am out of range o
 
 ***
 
+**US-07: Simple safe/unsafe dashboard:**
+
 As a non-tech native managing a busy farm, 
 
 I want a simple dashboard that shows a green or red status for each water source, 
@@ -349,7 +361,7 @@ So that I don’t have to interpret complex chemical data to know if I can irrig
 
 ***
 
-Proactive Visual Alerts 
+**US-08: Proactive Visual Alerts **
 
 As a farmer concerned about sudden river changes, 
 
@@ -371,6 +383,7 @@ So that I can stop river extraction before the water reaches my crop or livestoc
 ### George Weah
 
 **US-09: Detect abnormal water readings**
+
 As a public health officer,
 
 I want to view warning and critical water quality alerts across monitoring sites,
@@ -426,3 +439,44 @@ so that I can prioritise the most urgent contamination risks first under time pr
 * When “warning” is selected, only warning alerts must be displayed.
 
 * If an invalid severity filter is applied, the system must return a clear error message.
+
+## Mapping User Stories to System Features
+
+| User Story | Persona | Endpoint / Feature |
+|-----------|--------|-------------------|
+| US-01 | Jack Wilshere | GET /sites |
+| US-02 | Jack Wilshere | Filtering logic |
+| US-03 | Jack Wilshere | GET /timeseries |
+| US-04 | Jack Wilshere | GET /export |
+| US-05 | Lebo Xhosa | High-contrast UI |
+| US-06 | Lebo Xhosa | Local storage / caching |
+| US-07 | Lebo Xhosa | GET /summary |
+| US-08 | Lebo Xhosa | GET /alerts |
+| US-09 | George Weah | GET /alerts |
+| US-10 | George Weah | GET /timeseries |
+| US-11 | George Weah | GET /alerts?severity |
+
+## Technical Implications
+
+The user stories directly inform backend and frontend design:
+
+* Trend analysis (US-03, US-10) requires aggregation of large datasets (~200k rows) using pandas resampling.
+* Alerts (US-08, US-09, US-11) require filtering based on alert flags and severity levels.
+* Export functionality (US-04) requires CSV generation with ISO 8601 timestamps.
+* Offline access (US-06) requires frontend caching using local storage or service workers.
+* High visibility interface (US-05) requires WCAG-compliant UI design.
+
+## Feature Prioritisation
+
+### Must Have
+- US-01, US-02, US-03 (core data access and trends)
+- US-07, US-08 (Lebo dashboard + alerts)
+- US-09, US-10 (public health monitoring)
+
+### Should Have
+- US-04 (export functionality)
+- US-11 (severity filtering)
+
+### Could Have
+- US-05 (high visibility mode)
+- US-06 (offline access)
