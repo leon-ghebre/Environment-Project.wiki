@@ -2,7 +2,7 @@
 * Variables: snake_case (e.g. site_id, start_date, water_temp)
 * Functions: snake_case (e.g. filter_water_data(), get_trends())
 * Constants: UPPER_SNAKE_CASE (e.g. MAX_EXPORT_ROWS)
-* Classes: PascalCase (e.g. WATERQUALITYFilter)
+* Classes: PascalCase (e.g. WaterQualityFilter)
 * Files: snake_case (e.g. water_quality.py) - exceptions: ".pre-commit-config.yaml" as hyphens are mandates by the pre-commit tool.
 
 ## **Docstring Format**
