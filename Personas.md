@@ -242,11 +242,11 @@ So that I can analyse environmental conditions across different locations
  
 **Acceptance Criteria: **
 
-Given monitoring data exists for multiple sites, When I open the dashboard, Then I can see all the latest water quality readings for each monitoring site 
+* Given monitoring data exists for multiple sites, When I open the dashboard, Then I can see all the latest water quality readings for each monitoring site 
 
-Given monitoring sites are displayed, When I select a specific monitoring site, Then I can see detailed readings for that site including temperature and PH 
+* Given monitoring sites are displayed, When I select a specific monitoring site, Then I can see detailed readings for that site including temperature and PH 
 
-Given water quality readings are displayed, When I view the interface, Then text and data indicators meet WCAG 1.4.3 contrast guidelines to ensure readability 
+* Given water quality readings are displayed, When I view the interface, Then text and data indicators meet WCAG 1.4.3 contrast guidelines to ensure readability 
 
 ***
 
@@ -258,11 +258,11 @@ So that I can focus on the specific datasets relevant to my research
 
 **Acceptance Criteria: **
 
-Given monitoring data exists, When I apply a date range filter, Then only readings  from the selected time period are displayed 
+* Given monitoring data exists, When I apply a date range filter, Then only readings  from the selected time period are displayed 
 
-Given monitoring data exists, When I apply a site filter, Then only readings from the selected monitoring site are displayed 
+* Given monitoring data exists, When I apply a site filter, Then only readings from the selected monitoring site are displayed 
 
-Given filters are applied, When no readings match the selected filters, Then I am shown a message indicating there is no data available 
+* Given filters are applied, When no readings match the selected filters, Then I am shown a message indicating there is no data available 
 
 ***
 
@@ -275,11 +275,11 @@ So that I can identify long term environmental patterns
 
 **Acceptance Criteria: **
 
-Given historical monitoring data exists, When I select a measurement type, Then the system displays a trend chart showing values over time 
+* Given historical monitoring data exists, When I select a measurement type, Then the system displays a trend chart showing values over time 
 
-Given a monitoring site is selected, When I view a trend chart, Then the chart displays readings associated with that site 
+* Given a monitoring site is selected, When I view a trend chart, Then the chart displays readings associated with that site 
 
-Given a chart is displayed, When I hover over a data point, Then the timestamp and measurement value are shown 
+* Given a chart is displayed, When I hover over a data point, Then the timestamp and measurement value are shown 
  
 ***
 
@@ -291,11 +291,11 @@ So that I can analyse the data further using external research tools
 
 **Acceptance Criteria: **
 
-Given monitoring data is available, When I choose to export the dataset, Then the system downloads the data as a CSV file 
+* Given monitoring data is available, When I choose to export the dataset, Then the system downloads the data as a CSV file 
 
-Given filters are applied, When I export the dataset, Then the exported file contains only the filtered readings 
+* Given filters are applied, When I export the dataset, Then the exported file contains only the filtered readings 
 
-Given a dataset is exported, When I open the CSV file, Then it includes timestamps, site IDs, and measurement values 
+* Given a dataset is exported, When I open the CSV file, Then it includes timestamps, site IDs, and measurement values 
 
 ***
 
@@ -309,11 +309,11 @@ So that I can read water data quality without straining my eyes or moving to the
 
 **Acceptance Criteria:  **
 
-The UI must meet WCAG AAA contrast ratios (at least 7:1). 
+* The UI must meet WCAG AAA contrast ratios (at least 7:1). 
 
-Critical status (Safe/Unsafe) must be identifiable by both colour and icons (E.g. a bright red cross alert) 
+* Critical status (Safe/Unsafe) must be identifiable by both colour and icons (E.g. a bright red cross alert) 
 
-Buttons must have a minimum of 44x44 pixels for easy use whilst moving. 
+* Buttons must have a minimum of 44x44 pixels for easy use whilst moving. 
 
 ***
 
@@ -325,11 +325,11 @@ So that I can check the status of my water sources even when I am out of range o
 
 **Acceptance Criteria: **
 
-The app uses service workers/ local storage to cache the last 5 readings for each source. 
+* The app uses service workers/ local storage to cache the last 5 readings for each source. 
 
-A “Last Updated” timestamp is clearly visible so he knows how old the data is. 
+* A “Last Updated” timestamp is clearly visible so he knows how old the data is. 
 
-An offline indicator icon appears when there is no connection. 
+* An offline indicator icon appears when there is no connection. 
 
 ***
 
@@ -360,8 +360,69 @@ So that I can stop river extraction before the water reaches my crop or livestoc
 
 **Acceptance Criteria: **
 
-Warning must appear at the top of the app in a “Warning” banner. 
+* Warning must appear at the top of the app in a “Warning” banner. 
 
-The app must highlight the specific source that triggered the alert. 
+* The app must highlight the specific source that triggered the alert. 
 
-The alert must be triggered if readings deviate by more than 20% from the 24-hour average. 
+* The alert must be triggered if readings deviate by more than 20% from the 24-hour average. 
+
+***
+
+### George Weah
+
+**US-09: Detect abnormal water readings**
+As a public health officer,
+
+I want to view warning and critical water quality alerts across monitoring sites,
+
+So that I can identify potential contamination risks early.
+
+**Acceptance Criteria:**
+
+* Warning and critical alerts must be clearly visible in a dedicated alerts view.
+
+* Each alert must display the site ID and timestamp of the reading.
+
+* Critical alerts must be visually distinct from warnings (e.g. stronger colour or icon).
+
+* If no alerts are present, the system must display a clear “No active alerts” message.
+
+***
+
+### **US-10: Compare current and historical trends**
+
+As a public health officer,
+
+I want to compare current water quality readings with historical trends,
+
+So that I can determine whether a contamination indicator is temporary or a developing public health risk.
+
+*Acceptance Criteria: **
+
+* The system must display a trend chart for a selected metric (e.g. pH, turbidity, conductivity).
+
+* The chart must update when a date range filter is applied.
+
+* The chart must display data only for the selected monitoring site.
+
+* Each data point must show the timestamp and measurement value when hovered or selected.
+
+***
+
+### US-11: Prioritise Critical Alerts
+
+As a public health officer,
+
+I want to filter alerts by severity,
+
+so that I can prioritise the most urgent contamination risks first under time pressure.
+
+**Acceptance Criteria: **
+
+* The system must allow filtering alerts by severity (warning or critical).
+
+* When “critical” is selected, only critical alerts must be displayed.
+
+* When “warning” is selected, only warning alerts must be displayed.
+
+* If an invalid severity filter is applied, the system must return a clear error message.
