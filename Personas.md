@@ -397,7 +397,7 @@ I want to compare current water quality readings with historical trends,
 
 So that I can determine whether a contamination indicator is temporary or a developing public health risk.
 
-*Acceptance Criteria: **
+**Acceptance Criteria: **
 
 * The system must display a trend chart for a selected metric (e.g. pH, turbidity, conductivity).
 
