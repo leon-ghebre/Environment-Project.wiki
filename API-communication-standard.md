@@ -121,8 +121,9 @@ Returns filtered data as a downloadable CSV file.
 
 ### Response: CSV file download
 
-<a href="/export?site_id=site_upstream&start=2023-01-01&end=2023-06-30">
-    Download CSV
-</a>
+* <a href="/export?site_id=site_upstream&start=2023-01-01&end=2023-06-30">
+*     Download CSV
+* </a>
 
-CSV columns: recorded_at, site_id, ph, turbidity_ntu, conductivity_us_cm, water_temperature_c, water_level_cm, light_lux, status, alert_triggered, alert_ph, alert_turbidity, alert_turbidity_crit, alert_conductivity, wx_temp_c, wx_rh_pct, wx_rain_mm_hr, sensor_fault, fault_reason
+* CSV columns: 
+* * recorded_at, site_id, ph, turbidity_ntu, conductivity_us_cm, water_temperature_c, water_level_cm, light_lux, status, alert_triggered, alert_ph, alert_turbidity, alert_turbidity_crit, alert_conductivity, wx_temp_c, wx_rh_pct, wx_rain_mm_hr, sensor_fault, fault_reason
