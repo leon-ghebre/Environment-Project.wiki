@@ -1,18 +1,21 @@
 # **Endpoints**
 
 ## GET /sites
-* Returns all the available site codes.
+Returns all the available site codes.
 
-* Parameters: None
+### Parameters: 
+None
 
-* Response: ["site_upstream", "site_downstream", "site_reservoir"]
+### Response: 
+["site_upstream", "site_downstream", "site_reservoir"]
 
 ## GET /latest
-* Returns the latest sensor reading for a site.
+Returns the latest sensor reading for a site.
 
-* Parameters: site_id
+### Parameters: site_id
 
-* Response: {
+### Response: JSON
+{ 
      "site_id": "site_upstream",
      "recorded_at": "2023-12-31T23:45:00",
      "ph": 7.2,
@@ -35,11 +38,12 @@
  }
 
 ## GET /summary
-* Returns only the key water quality metrics from the latest reading - gives a simpler response than GET /latest.
+Returns only the key water quality metrics from the latest reading - gives a simpler response than GET /latest.
 
-* Parameters: site_id
+### Parameters: site_id
 
-* Response: {
+### Response: JSON
+{
     "site_id": "site_upstream",
     "recorded_at": "2023-12-31T23:45:00",
     "ph": 7.2,
@@ -51,16 +55,16 @@
 }
 
 ## GET /timeseries
-* Returns the aggregated readings over time for a given site and metric.
+Returns the aggregated readings over time for a given site and metric.
 
-* Parameters: (All are string types)
+### Parameters: (All are string types)
 * * site_id (required) - e.g. "site_upstream"
 * * metric (optional - default metric is ph) - Valid Metrics: [ph, turbidity_ntu, conductivity_us_cm, water_temperature_c, water_level_cm, light_lux]
 * * freq (optional - default is D) - Valid Frequencies: [D, h]
 * * start (optional) - e.g. "2023-01-01"
 * * end (optional) - e.g. "2023-06-30"
 
-* Response: 
+### Response: JSON
 [
     {
         "recorded_at": "2023-01-01",
@@ -79,5 +83,44 @@
 ## GET /alerts
 Returns the alert events for a site by only returning rows where alert_triggered is true.
 
-Parameters:
+### Parameters: All are of type string
+* * site_id (required) - e.g. "site_upstream"
+* * severity (optional - default is 'all') - Valid severity values: [warning (returns only warning status rows), critical (returns only critical status rows)]
+* * start (optional) - e.g. "2023-01-01"
+* * end (optional) - e.g. "2023-06-30"
 
+###  Response: JSON
+[
+    {
+        "site_id": "site_upstream",
+        "recorded_at": "2023-06-15T08:30:00",
+        "status": "critical",
+        "alert_triggered": true,
+        "alert_ph": false,
+        "alert_turbidity": false,
+        "alert_turbidity_crit": true,
+        "alert_conductivity": false,
+        "alert_message": "Turbidity critically high — unsafe for irrigation",
+        "ph": 7.1,
+        "turbidity_ntu": 12.4,
+        "conductivity_us_cm": 480.0,
+        "sensor_fault": false,
+        "fault_reason": null
+    }
+]
+
+## GET /export
+Returns filtered data as a downloadable CSV file.
+
+### Parameters: 
+* * site_id (required) - e.g. "site_upstream"
+* * start (optional) - e.g. "2023-01-01"
+* * end (optional) - e.g. "2023-06-30"
+
+### Response: CSV file download
+
+<a href="/export?site_id=site_upstream&start=2023-01-01&end=2023-06-30">
+    Download CSV
+</a>
+
+There
