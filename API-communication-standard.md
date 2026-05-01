@@ -3,6 +3,11 @@
 ## GET /sites
 Returns all the available site codes.
 
+## Example URL: 
+const response = await fetch('http://127.0.0.1:5000/sites');
+const sites = await response.json();
+console.log(sites); // ["site_upstream", "site_downstream", "site_reservoir"]
+
 ### Parameters: 
 None
 
@@ -11,6 +16,13 @@ None
 
 ## GET /latest
 Returns the latest sensor reading for a site.
+
+## Example URL Fetch: 
+const response = await fetch('http://127.0.0.1:5000/latest?site_id=site_upstream');
+const data = await response.json();
+console.log(data.status);        // "normal"
+console.log(data.ph);            // 7.2
+console.log(data.alert_triggered); // false
 
 ### Parameters: 
 site_id
@@ -41,6 +53,16 @@ site_id
 ## GET /summary
 Returns only the key water quality metrics from the latest reading - gives a simpler response than GET /latest.
 
+## Example Fetch: 
+const response = await fetch('http://127.0.0.1:5000/summary?site_id=site_downstream');
+const data = await response.json();
+
+if (data.status === 'normal') {
+    showSafeStatus();
+} else {
+    showActionRequired(data.status); // "warning" or "critical"
+}
+
 ### Parameters: 
 site_id
 
@@ -58,6 +80,32 @@ site_id
 
 ## GET /timeseries
 Returns the aggregated readings over time for a given site and metric.
+
+## Fetch: 
+### URLs:
+* Daily pH for one site - full dataset: http://127.0.0.1:5000/timeseries?site_id=site_upstream&metric=ph&freq=D
+* Hourly turbidity with data range: http://127.0.0.1:5000/timeseries?site_id=site_downstream&metric=turbidity_ntu&freq=h&start=2023-01-01&end=2023-03-31
+* Daily conductivity for reservoir: http://127.0.0.1:5000/timeseriessite_id=site_reservoir&metric=conductivity_us_cm&freq=D&start=2023-06-01&end=2023-12-31
+
+### Example Fetch:
+const params = new URLSearchParams({
+    site_id: 'site_upstream',
+    metric: 'turbidity_ntu',
+    freq: 'D',
+    start: '2023-01-01',
+    end: '2023-06-30'
+});
+
+const response = await fetch(`http://127.0.0.1:5000/timeseries?${params}`);
+const data = await response.json();
+
+// data is an array — plug directly into a chart library
+data.forEach(point => {
+    console.log(point.recorded_at); // "2023-01-01"
+    console.log(point.avg);         // 4.2
+    console.log(point.min);         // 2.1
+    console.log(point.max);         // 8.7
+});
 
 ### Parameters: (All are string types)
 * * site_id (required) - e.g. "site_upstream"
@@ -84,6 +132,33 @@ Returns the aggregated readings over time for a given site and metric.
 
 ## GET /alerts
 Returns the alert events for a site by only returning rows where alert_triggered is true.
+
+### URLs:
+* All alerts for a site: http://127.0.0.1:5000/alerts?site_id=site_downstream
+* Critical alerts only: http://127.0.0.1:5000/alerts?site_id=site_downstream&severity=critical
+* Warning alerts in a date range: http://127.0.0.1:5000/alerts?site_id=site_upstream&severity=warning&start=2023-01-01&end=2023-06-30
+
+### Example Fetch:
+const params = new URLSearchParams({
+    site_id: 'site_downstream',
+    severity: 'critical'
+});
+
+const response = await fetch(`http://127.0.0.1:5000/alerts?${params}`);
+
+if (response.status === 404) {
+    showNoAlertsMessage(); // "No active alerts"
+    return;
+}
+
+const alerts = await response.json();
+
+// Show alert banner for Lebo
+alerts.forEach(alert => {
+    console.log(alert.recorded_at);   // "2023-06-15T08:30:00"
+    console.log(alert.status);        // "critical"
+    console.log(alert.alert_message); // "Turbidity critically high — unsafe for irrigation"
+});
 
 ### Parameters: All are of type string
 * * site_id (required) - e.g. "site_upstream"
@@ -114,6 +189,26 @@ Returns the alert events for a site by only returning rows where alert_triggered
 ## GET /export
 Returns filtered data as a downloadable CSV file.
 
+### URLs:
+* Full site export: http://127.0.0.1:5000/export?site_id=site_upstream
+* Filtered date range export: http://127.0.0.1:5000/export?site_id=site_upstream&start=2023-01-01&end=2023-06-30
+* HTML link that triggers download directly: <a href="http://127.0.0.1:5000/export?site_id=site_upstream&start=2023-01-01&end=2023-06-30"> Download CSV </a>
+
+### Example Fetch:
+const params = new URLSearchParams({
+    site_id: 'site_upstream',
+    start: '2023-01-01',
+    end: '2023-06-30'
+});
+
+const response = await fetch(`http://127.0.0.1:5000/export?${params}`);
+const blob = await response.blob();
+const url = window.URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = 'water_quality_site_upstream.csv';
+a.click();
+
 ### Parameters: 
 * * site_id (required) - e.g. "site_upstream"
 * * start (optional) - e.g. "2023-01-01"
@@ -127,3 +222,9 @@ Returns filtered data as a downloadable CSV file.
 
 * CSV columns: 
 * * recorded_at, site_id, ph, turbidity_ntu, conductivity_us_cm, water_temperature_c, water_level_cm, light_lux, status, alert_triggered, alert_ph, alert_turbidity, alert_turbidity_crit, alert_conductivity, wx_temp_c, wx_rh_pct, wx_rain_mm_hr, sensor_fault, fault_reason
+
+## Error Responses:
+* 400 - Missing/Invalid Parameter - e.g. {"error": "site_id is required"}
+* 404 - Valid request but no data found - e.g. {"error": "no data found for selected filters"}
+* 500 - Server error
+
