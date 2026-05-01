@@ -1,13 +1,17 @@
 # **Endpoints**
 
 ## GET /sites
-* Returns all the available site codes
+* Returns all the available site codes.
+
 * Parameters: None
+
 * Response: ["site_upstream", "site_downstream", "site_reservoir"]
 
 ## GET /latest
-* Returns the latest sensor reading for a site
+* Returns the latest sensor reading for a site.
+
 * Parameters: site_id
+
 * Response: {
      "site_id": "site_upstream",
      "recorded_at": "2023-12-31T23:45:00",
@@ -31,4 +35,48 @@
  }
 
 ## GET /summary
-Returns the 
+* Returns only the key water quality metrics from the latest reading - gives a simpler response than GET /latest.
+
+* Parameters: site_id
+
+* Response: {
+    "site_id": "site_upstream",
+    "recorded_at": "2023-12-31T23:45:00",
+    "ph": 7.2,
+    "turbidity_ntu": 3.1,
+    "conductivity_us_cm": 450.0,
+    "water_temperature_c": 18.5,
+    "status": "normal",
+    "alert_triggered": false
+}
+
+## GET /timeseries
+Returns the aggregated readings over time for a given site and metric.
+Parameters: (All are string types)
+* site_id (required) - e.g. "site_upstream"
+* metric (optional - default metric is ph) - Valid Metrics: [ph, turbidity_ntu, conductivity_us_cm, water_temperature_c, water_level_cm, light_lux]
+* freq (optional - default is D) - Valid Frequencies: [D, h]
+* start (optional) - e.g. "2023-01-01"
+* end (optional) - e.g. "2023-06-30"
+
+Response: 
+[
+    {
+        "recorded_at": "2023-01-01",
+        "avg": 7.2,
+        "min": 6.8,
+        "max": 7.6
+    },
+    {
+        "recorded_at": "2023-01-02",
+        "avg": 7.1,
+        "min": 6.9,
+        "max": 7.4
+    }
+]
+
+## GET /alerts
+Returns the alert events for a site by only returning rows where alert_triggered is true.
+
+Parameters:
+
