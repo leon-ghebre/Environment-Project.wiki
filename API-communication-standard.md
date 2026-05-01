@@ -52,12 +52,12 @@
 
 ## GET /timeseries
 Returns the aggregated readings over time for a given site and metric.
-Parameters: (All are string types)
-* site_id (required) - e.g. "site_upstream"
-* metric (optional - default metric is ph) - Valid Metrics: [ph, turbidity_ntu, conductivity_us_cm, water_temperature_c, water_level_cm, light_lux]
-* freq (optional - default is D) - Valid Frequencies: [D, h]
-* start (optional) - e.g. "2023-01-01"
-* end (optional) - e.g. "2023-06-30"
+* Parameters: (All are string types)
+* * site_id (required) - e.g. "site_upstream"
+* * metric (optional - default metric is ph) - Valid Metrics: [ph, turbidity_ntu, conductivity_us_cm, water_temperature_c, water_level_cm, light_lux]
+* * freq (optional - default is D) - Valid Frequencies: [D, h]
+* * start (optional) - e.g. "2023-01-01"
+* * end (optional) - e.g. "2023-06-30"
 
 Response: 
 [
