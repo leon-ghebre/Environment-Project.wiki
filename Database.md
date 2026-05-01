@@ -54,7 +54,7 @@ Fields:
 > Not required for MVP
 > Allows multiple consecutive abnormal readings to be grouped into a single alert event.
 
-# Updated Database Design
+# Updated Database Design #1
 
 <img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/df7e1720-c6fd-4f13-81bd-01177dd8fb40" />
 
@@ -69,3 +69,13 @@ Fields:
 * status (varchar, not null)
 
 > Made status not null as no matter what it should be of normal, warning or critical
+
+
+# Updated Database Design #2
+
+[picture]
+
+## Added:
+* message (string, not null): Explanation of the alert
+
+> The message field was added to make sure that alerts can be presented in a clear, and non technical way rather than as flags (e.g. alert_turbidity_crit). When considering the persona of Lebo Xhosa, who needs to quickly understand water safety without technical knowledge, it became clear that simply returning alert types and severity would not be sufficient enough. This change allows the backend to provide simple explanations such as 'Critical turbidity level detected. Water may be unsafe', which will improve usability and reducing the risk of misinterpretation. This also links to issue #15
