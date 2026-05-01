@@ -12,7 +12,8 @@ None
 ## GET /latest
 Returns the latest sensor reading for a site.
 
-### Parameters: site_id
+### Parameters: 
+site_id
 
 ### Response: JSON
 { 
@@ -40,7 +41,8 @@ Returns the latest sensor reading for a site.
 ## GET /summary
 Returns only the key water quality metrics from the latest reading - gives a simpler response than GET /latest.
 
-### Parameters: site_id
+### Parameters: 
+site_id
 
 ### Response: JSON
 {
