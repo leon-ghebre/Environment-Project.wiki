@@ -131,16 +131,16 @@ data.forEach(point => {
 ]
 
 ## GET /alerts
-Returns the alert events for a site by only returning rows where alert_triggered is true.
+Returns alert events generated from water quality readings. Each alert represents a specific issue (e.g. turbidity, pH) and includes severity, a readable message, and relevant context for the user.
 
 ### URLs:
-* All alerts for a site: http://127.0.0.1:5000/alerts?site_id=site_downstream
-* Critical alerts only: http://127.0.0.1:5000/alerts?site_id=site_downstream&severity=critical
-* Warning alerts in a date range: http://127.0.0.1:5000/alerts?site_id=site_upstream&severity=warning&start=2023-01-01&end=2023-06-30
+* Alerts for a site: http://127.0.0.1:5000/alerts?site_code=site_downstream
+* Critical alerts only: http://127.0.0.1:5000/alerts?site_code=site_downstream&severity=critical
+* Warning alerts in a date range: http://127.0.0.1:5000/alerts?site_code=site_upstream&severity=warning&start=2023-01-01&end=2023-06-30
 
 ### Example Fetch:
 const params = new URLSearchParams({
-    site_id: 'site_downstream',
+    site_code: 'site_downstream',
     severity: 'critical'
 });
 
@@ -155,34 +155,29 @@ const alerts = await response.json();
 
 // Show alert banner for Lebo
 alerts.forEach(alert => {
-    console.log(alert.recorded_at);   // "2023-06-15T08:30:00"
-    console.log(alert.status);        // "critical"
-    console.log(alert.alert_message); // "Turbidity critically high — unsafe for irrigation"
+    console.log(alert.timestamp);   // "2023-06-15T08:30:00"
+    console.log(alert.severity);    // "critical"
+    console.log(alert.message);     // "Water is unsafe due to very high turbidity..."
 });
 
 ### Parameters: All are of type string
-* * site_id (required) - e.g. "site_upstream"
+* * site_code (optional) - e.g. "site_upstream". If omitted, alerts for all sites are returned.
 * * severity (optional - default is 'all') - Valid severity values: [warning (returns only warning status rows), critical (returns only critical status rows)]
-* * start (optional) - e.g. "2023-01-01"
-* * end (optional) - e.g. "2023-06-30"
+* * start (optional) - e.g. "2023-01-01" (Dates must use ISO format, e.g. `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS`)
+* * end (optional) - e.g. "2023-06-30" (Dates must use ISO format, e.g. `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS`)
 
 ###  Response: JSON
 [
     {
-        "site_id": "site_upstream",
-        "recorded_at": "2023-06-15T08:30:00",
-        "status": "critical",
-        "alert_triggered": true,
-        "alert_ph": false,
-        "alert_turbidity": false,
-        "alert_turbidity_crit": true,
-        "alert_conductivity": false,
-        "alert_message": "Turbidity critically high — unsafe for irrigation",
-        "ph": 7.1,
-        "turbidity_ntu": 12.4,
-        "conductivity_us_cm": 480.0,
-        "sensor_fault": false,
-        "fault_reason": null
+        "site_code": "site_downstream",
+        "site_name": "Downstream Site",
+        "timestamp": "2023-06-15T08:30:00",
+        "alert_type": "turbidity",
+        "severity": "critical",
+        "message": "Water is unsafe due to very high turbidity, which may prevent safe drinking or cleaning.",
+        "value": 12.4,
+        "unit": "NTU",
+        "source_reading_id": 123
     }
 ]
 
