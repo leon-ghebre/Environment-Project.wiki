@@ -32,4 +32,11 @@ In backend folder:
 * setup.cfg is the flake8 configuration
 * pyproject.toml is the black configuration
 
+## Development Environment
 
+To ensure that every developer runs the same linting tools automatically, the repository includes a devcontainer configuration at .devcontainer/devcontainer.json. When the repository is opened in github codespaces, the container automatically runs: 
+* cd backend && pip install -r requirements_dev.txt && pre-commit install
+
+This installs Black, Flake8, pytest and pre-commit and then registers the pre-commit hooks with Git. No developer will need to run any setup commands manually.
+
+This directly enforces the linting standards as described above. Because pre-commit hooks are installed automatically, Black and Flake8 run before every commit on every developer's machine without relying on anyone remembering to run them.
