@@ -146,12 +146,12 @@ const params = new URLSearchParams({
 
 const response = await fetch(`http://127.0.0.1:5000/alerts?${params}`);
 
-if (response.status === 404) {
+const alerts = await response.json();
+
+if (alerts.length === 0) {
     showNoAlertsMessage(); // "No active alerts"
     return;
 }
-
-const alerts = await response.json();
 
 // Show alert banner for Lebo
 alerts.forEach(alert => {
