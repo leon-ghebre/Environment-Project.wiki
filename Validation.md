@@ -102,3 +102,44 @@ This validation approach ensures that:
 - Faulty data does not affect dashboard results  
 - Status values remain consistent with alert rules  
 - The dataset remains reliable and usable for further processing  
+
+
+***
+
+# alert_events Validation (alert_service.py)
+
+The alert_events table doesn't perform direct validation on raw sensor values, as it's derived from already validated `water_readings` data.
+
+Instead the validation is enforced through controlled alert generation and database constraints.
+
+## Alert Generation Validation
+
+- Alerts are only created when a valid alert condition is triggered (`alert_triggered = True`) or a sensor fault is detected  
+- Alert severity is restricted to predefined values: `warning` or `critical`  
+- Alert types are restricted to known categories: `ph`, `turbidity`, `conductivity`, `sensor_fault`  
+- Each alert includes a non-null message to ensure user readability  
+
+## Database Integrity
+
+- `site_id` must reference a valid site  
+- `source_reading_id` must reference a valid water reading  
+- `started_at` must be a valid timestamp  
+
+This makes sure all alert records are linked to valid and traceable data.
+
+
+***
+
+
+# /alerts Endpoint Validation (alerts.py)
+
+The /GET alerts endpoint performs validation on incoming query parameters:
+
+- Invalid `site_code` returns a 400 error  
+- Invalid `severity` values return a 400 error  
+- Invalid date formats return a 400 error  
+- If no alerts match the filters, an empty list (`[]`) is returned  
+
+This ensures the system is robust
+
+---
