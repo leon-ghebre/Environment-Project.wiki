@@ -185,13 +185,13 @@ alerts.forEach(alert => {
 Returns filtered data as a downloadable CSV file.
 
 ### URLs:
-* Full site export: http://127.0.0.1:5000/export?site_id=site_upstream
-* Filtered date range export: http://127.0.0.1:5000/export?site_id=site_upstream&start=2023-01-01&end=2023-06-30
-* HTML link that triggers download directly: <a href="http://127.0.0.1:5000/export?site_id=site_upstream&start=2023-01-01&end=2023-06-30"> Download CSV </a>
+* Full site export: http://127.0.0.1:5000/export?site_code=site_upstream
+* Filtered date range export: http://127.0.0.1:5000/export?site_code=site_upstream&start=2023-01-01&end=2023-06-30
+* HTML link that triggers download directly: <a href="http://127.0.0.1:5000/export?site_code=site_upstream&start=2023-01-01&end=2023-06-30"> Download CSV </a>
 
 ### Example Fetch:
 const params = new URLSearchParams({
-    site_id: 'site_upstream',
+    site_code: 'site_upstream',
     start: '2023-01-01',
     end: '2023-06-30'
 });
