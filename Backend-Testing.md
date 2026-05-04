@@ -175,3 +175,181 @@ Correct error returned
 
 <img width="940" height="195" alt="image" src="https://github.com/user-attachments/assets/9bbacd9c-402b-46a6-bcd5-9042db3d980c" />
 
+
+
+***
+
+
+# Testing - /GET Alerts
+* Date: 4/5/26
+* Branch: backend-feature-issue-13-alerts
+* Tester: Jay
+
+## Manual Tests
+
+## Test 1 - Get All Alerts
+
+**Description:**  
+Test that the endpoint returns all alert events from the database
+
+**Request:**  
+`.../alerts`
+
+**Expected Result:**  
+Returns a 200 response with a JSON list of alert objects
+
+Each alert should include fields such as `site_code`, `site_name`, `timestamp`, `alert_type`, `severity`, `message`, `value`, `unit`, and `source_reading_id`
+
+**Actual Result:**  
+
+- All alerts are correctly returned (note \u00b5S/cm does equal microSiemens per centimeter in unicode)
+
+<img width="940" height="525" alt="image" src="https://github.com/user-attachments/assets/aae9d8ae-04e3-49b8-9fcd-8086aa6cbae1" />
+
+## Test 2 - Filter Alerts by Site
+
+**Description:**  
+Test that alerts can be filtered by a valid monitoring site
+
+**Request:**  
+`/alerts?site_code=site_upstream`
+
+**Expected Result:**  
+Returns a 200 response containing only alerts for site_upstream
+
+**Actual Result:**  
+
+- Only upstream sites are returned successfully
+
+<img width="2377" height="600" alt="image" src="https://github.com/user-attachments/assets/bea7e6e8-f19a-4175-9007-a0d09c4ebc90" />
+
+
+## Test 3 - Filter Alerts by Severity
+
+**Description:**  
+Test that alerts can be filtered by severity
+
+**Request:**  
+`/alerts?severity=critical`
+
+**Expected Result:**  
+Returns a 200 response containing only alerts where severity is critical
+
+**Actual Result:**  
+
+- Only critical alerts are responded with successfully
+
+<img width="2079" height="600" alt="image" src="https://github.com/user-attachments/assets/fd79019d-be65-4e8d-855a-e4a32a1c50bb" />
+
+
+## Test 4 - Filter Alerts by Site and Severity
+
+**Description:**  
+Test that multiple filters can be applied together
+
+**Request:**  
+`/alerts?site_code=site_upstream&severity=warning`
+
+**Expected Result:**  
+Returns a 200 response containing only warning alerts for site_upstream
+
+**Actual Result:**  
+- Only warning alerts for the upstream site are returned with no criticals
+
+<img width="2314" height="600" alt="image" src="https://github.com/user-attachments/assets/0bcd2e03-5f3a-479a-985d-36032fe8aa06" />
+
+
+## Test 5 - Filter Alerts by Date Range
+
+**Description:**  
+Test that alerts can be filtered by start and end dates
+
+**Request:**  
+`/alerts?start=2023-01-01&end=2023-06-30`
+
+**Expected Result:**  
+Returns a 200 response containing only alerts where the alert timestamp is within the selected date range
+
+**Actual Result:**  
+
+- Only alerts within the selected date range are correctly returned
+
+<img width="1200" height="500" alt="image" src="https://github.com/user-attachments/assets/a081dc05-5c7f-4f06-a7ed-4ad2d3c44986" />
+
+
+## Test 6 - Invalid Site Code
+
+**Description:**  
+Test that the endpoint rejects a site code that does not exist
+
+**Request:**  
+`/alerts?site_code=invalid_site`
+
+**Expected Result:**  
+Returns a 400 response with the error message "Invalid site_code"
+
+**Actual Result:**  
+
+- An error message rightfully says invalid site_code
+
+<img width="600" height="150" alt="image" src="https://github.com/user-attachments/assets/9873f808-4c6f-433b-b942-f8913a1ef927" />
+
+
+## Test 7 - Invalid Severity
+
+**Description:**  
+Test that the endpoint rejects an unsupported severity value
+
+**Request:**  
+`/alerts?severity=normal`
+
+**Expected Result:**  
+Returns a 400 response with the error message "Invalid severity"
+
+**Actual Result:**  
+
+- An 400 response is correctly returned with invalid severity
+
+<img width="600" height="150" alt="image" src="https://github.com/user-attachments/assets/66c3fe5e-7638-4446-86e2-8b4e6d4af06d" />
+
+
+
+## Test 8 - Invalid Start Date
+
+**Description:**  
+Test that the endpoint rejects an invalid start date
+
+**Request:**  
+`/alerts?start=not-a-date`
+
+**Expected Result:**  
+Returns a 400 response with the error message "Invalid start date"
+
+**Actual Result:**  
+
+- Error returned with correct invalid start date message
+
+<img width="600" height="150" alt="image" src="https://github.com/user-attachments/assets/d0cb5489-4ae3-4f77-af9e-37797f75573e" />
+
+
+
+## Test 9 - Invalid End Date
+
+**Description:**  
+Test that the endpoint rejects an invalid end date
+
+**Request:**  
+`/alerts?end=not-a-date`
+
+**Expected Result:**  
+Returns a 400 response with the error message "Invalid end date"
+
+**Actual Result:**  
+
+- Returned with error message correctly saying invalid end date
+
+<img width="600" height="150" alt="image" src="https://github.com/user-attachments/assets/08597d5c-01f2-4793-a6b2-8e4c14f71505" />
+
+
+
+
