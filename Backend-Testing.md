@@ -351,5 +351,22 @@ Returns a 400 response with the error message "Invalid end date"
 <img width="600" height="150" alt="image" src="https://github.com/user-attachments/assets/08597d5c-01f2-4793-a6b2-8e4c14f71505" />
 
 
+## Test 10 - No Matching Alerts (Empty List)
+
+**Description:**  
+Test that when no alerts match the given filters, the endpoint returns an empty list instead of an error
+
+**Request:**  
+`/alerts?site_code=site_upstream&severity=critical&start=2099-01-01&end=2099-12-31`
+
+**Expected Result:**  
+Returns a 200 response with an empty list 
+
+**Actual Result:**
+
+- An empty list is correctly returned
+
+<img width="750" height="100" alt="image" src="https://github.com/user-attachments/assets/cb5a6542-9de6-46c0-934b-a36f2e01eac2" />
+
 
 
