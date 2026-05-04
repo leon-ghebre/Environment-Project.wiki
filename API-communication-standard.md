@@ -18,18 +18,18 @@ None
 Returns the latest sensor reading for a site.
 
 ## Example URL Fetch: 
-const response = await fetch('http://127.0.0.1:5000/latest?site_id=site_upstream');
+const response = await fetch('http://127.0.0.1:5000/latest?site_code=site_upstream');
 const data = await response.json();
 console.log(data.status);        // "normal"
 console.log(data.ph);            // 7.2
 console.log(data.alert_triggered); // false
 
 ### Parameters: 
-site_id
+site_code
 
 ### Response: JSON
 { 
-     "site_id": "site_upstream",
+     "site_code": "site_upstream",
      "recorded_at": "2023-12-31T23:45:00",
      "ph": 7.2,
      "turbidity_ntu": 3.1,
@@ -54,7 +54,7 @@ site_id
 Returns only the key water quality metrics from the latest reading - gives a simpler response than GET /latest.
 
 ## Example Fetch: 
-const response = await fetch('http://127.0.0.1:5000/summary?site_id=site_downstream');
+const response = await fetch('http://127.0.0.1:5000/summary?site_code=site_downstream');
 const data = await response.json();
 
 if (data.status === 'normal') {
@@ -64,11 +64,11 @@ if (data.status === 'normal') {
 }
 
 ### Parameters: 
-site_id
+site_code
 
 ### Response: JSON
 {
-    "site_id": "site_upstream",
+    "site_code": "site_upstream",
     "recorded_at": "2023-12-31T23:45:00",
     "ph": 7.2,
     "turbidity_ntu": 3.1,
@@ -83,13 +83,13 @@ Returns the aggregated readings over time for a given site and metric.
 
 ## Fetch: 
 ### URLs:
-* Daily pH for one site - full dataset: http://127.0.0.1:5000/timeseries?site_id=site_upstream&metric=ph&freq=D
-* Hourly turbidity with data range: http://127.0.0.1:5000/timeseries?site_id=site_downstream&metric=turbidity_ntu&freq=h&start=2023-01-01&end=2023-03-31
-* Daily conductivity for reservoir: http://127.0.0.1:5000/timeseriessite_id=site_reservoir&metric=conductivity_us_cm&freq=D&start=2023-06-01&end=2023-12-31
+* Daily pH for one site - full dataset: http://127.0.0.1:5000/timeseries?site_code=site_upstream&metric=ph&freq=D
+* Hourly turbidity with data range: http://127.0.0.1:5000/timeseries?site_code=site_downstream&metric=turbidity_ntu&freq=h&start=2023-01-01&end=2023-03-31
+* Daily conductivity for reservoir: http://127.0.0.1:5000/timeseriessite_code=site_reservoir&metric=conductivity_us_cm&freq=D&start=2023-06-01&end=2023-12-31
 
 ### Example Fetch:
 const params = new URLSearchParams({
-    site_id: 'site_upstream',
+    site_code: 'site_upstream',
     metric: 'turbidity_ntu',
     freq: 'D',
     start: '2023-01-01',
@@ -108,7 +108,7 @@ data.forEach(point => {
 });
 
 ### Parameters: (All are string types)
-* * site_id (required) - e.g. "site_upstream"
+* * site_code (required) - e.g. "site_upstream"
 * * metric (optional - default metric is ph) - Valid Metrics: [ph, turbidity_ntu, conductivity_us_cm, water_temperature_c, water_level_cm, light_lux]
 * * freq (optional - default is D) - Valid Frequencies: [D, h]
 * * start (optional) - e.g. "2023-01-01"
@@ -211,15 +211,15 @@ a.click();
 
 ### Response: CSV file download
 
-<a href="/export?site_id=site_upstream&start=2023-01-01&end=2023-06-30">
+<a href="/export?site_code=site_upstream&start=2023-01-01&end=2023-06-30">
 *     Download CSV
 </a>
 
 * CSV columns: 
-* * recorded_at, site_id, ph, turbidity_ntu, conductivity_us_cm, water_temperature_c, water_level_cm, light_lux, status, alert_triggered, alert_ph, alert_turbidity, alert_turbidity_crit, alert_conductivity, wx_temp_c, wx_rh_pct, wx_rain_mm_hr, sensor_fault, fault_reason
+* * recorded_at, site_code, ph, turbidity_ntu, conductivity_us_cm, water_temperature_c, water_level_cm, light_lux, status, alert_triggered, alert_ph, alert_turbidity, alert_turbidity_crit, alert_conductivity, wx_temp_c, wx_rh_pct, wx_rain_mm_hr, sensor_fault, fault_reason
 
 ## Error Responses:
-* 400 - Missing/Invalid Parameter - e.g. {"error": "site_id is required"}
+* 400 - Missing/Invalid Parameter - e.g. {"error": "site_code is required"}
 * 404 - Valid request but no data found - e.g. {"error": "no data found for selected filters"}
 * 500 - Server error
 
