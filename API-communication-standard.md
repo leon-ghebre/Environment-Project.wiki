@@ -205,7 +205,7 @@ a.download = 'water_quality_site_upstream.csv';
 a.click();
 
 ### Parameters: 
-* * site_id (required) - e.g. "site_upstream"
+* * site_code (required) - e.g. "site_upstream"
 * * start (optional) - e.g. "2023-01-01"
 * * end (optional) - e.g. "2023-06-30"
 
