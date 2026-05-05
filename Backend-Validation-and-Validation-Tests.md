@@ -212,7 +212,7 @@ The validation CSV was designed to include a range of controlled scenarios, each
 
 ## Test Execution
 
-The validation CSV was imported using the existing `import_water.py` script.
+The validation CSV was imported using the existing `import_water.py` script and the CSV Path in config.py was changed to alert_events_validation.csv for the purpose of the tests with this
 
 During import:
 - Duplicate rows were skipped
