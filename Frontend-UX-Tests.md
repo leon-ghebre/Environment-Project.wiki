@@ -1,0 +1,1 @@
+Add information and reasoning of UX and UI, linking to accessibility and personas, as well as documented UX Tests of different people and abilities
