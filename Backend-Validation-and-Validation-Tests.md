@@ -24,6 +24,42 @@ This ensures bad data does not affect users but is still traceable (e.g. for a r
 
 ***
 
+## SANS 241:2015 Standards
+
+According to the above SANS standards, also set out in `alert_rules.md`, these are what the status's should be set to for pH, turbidity and conductivity
+
+| Column | Warning | Critical | Standard |
+|--------|---------|----------|----------|
+| `ph` | < 6.5 or > 8.5 | < 6.0 or > 9.0 | SANS 241:2015 |
+| `turbidity_ntu` | > 5 NTU | > 10 NTU | SANS 241:2015 |
+| `conductivity_uS_cm` | > 500 µS/cm | > 1500 µS/cm | SANS 241:2015 |
+
+**Status logic:** critical if ANY critical rule fires; warning if ANY warning
+rule fires and no critical; normal otherwise.
+
+
+
+***
+
+### Sensor Fault Status Handling
+
+When a measurement is outside the defined valid range, it is treated as a sensor fault rather than a real environmental condition
+
+In these cases:
+- The row is marked with sensor_fault = True
+- A fault reason is recorded
+- The status is set to warning instead of being calculated from thresholds
+
+This prevents unrealistic values (e.g. pH = 99) from incorrectly generating critical alerts
+
+If the system trusted these values, it could falsely indicate dangerous water conditions when the data is actually invalid
+
+
+***
+
+
+
+
 
 ## Measurement Validation Choices
 
@@ -145,6 +181,331 @@ This ensures the system is robust
 
 ***
 
+# import_water CSV Validation Tests
+
+## Overview
+
+To validate the behaviour of the CSV import and validation system, a custom CSV dataset was created containing a wide range of controlled test cases
+
+Each row was designed to trigger a specific validation rule or edge case and this allowed verification that:
+
+- Water readings are correctly validated and stored  
+- Missing values are handled without crashing  
+- Impossible values are detected and flagged as sensor faults  
+- Status values are recalculated when invalid or incorrect  
+- Alert flags are validated correctly  
+- Duplicate rows are ignored  
+- Invalid site IDs are skipped  
+- Invalid timestamps are removed before processing  
+
+## Test Dataset Design
+
+The validation CSV was designed to include a range of cscenarios, with each row targeting a specific validation rule or edge case linked to the above definitions
+
+- Row 1: Valid normal reading  
+  -> Expected: stored with `status = normal`, no faults  
+
+- Rows 2–9: Status mismatch (values require warning/critical, but CSV says normal)  
+  -> Expected: status recalculated correctly (`warning` or `critical`), `sensor_fault = True`  
+
+- Rows 10–11: Valid warning and critical readings (correct status already provided)  
+  -> Expected: stored as is, no fault  
+
+- Rows 12–20: Missing measurement values (pH, turbidity, conductivity, etc.)  
+  -> Expected: stored as `NULL`, no sensor fault  
+
+- Rows 21–36: Impossible or ou tof range measurement values (all sensor types tested)  
+  -> Expected: `sensor_fault = True`, fault reason recorded  
+
+- Rows 37–38: Boundary values (minimum and maximum valid limits)  
+  -> Expected: accepted as valid, no fault  
+
+- Row 39: Missing status value  
+  -> Expected: status recalculated, `sensor_fault = True`  
+
+- Row 40: Invalid status value  
+  -> Expected: status recalculated, `sensor_fault = True`  
+
+- Rows 41–42: Incorrect status (does not match calculated thresholds)  
+  -> Expected: status corrected to calculated value, `sensor_fault = True`  
+
+- Rows 43–47: Invalid alert flag values (not 0 or 1)  
+  -> Expected: `sensor_fault = True`, fault reason added  
+
+- Row 48: Invalid site_id  
+  -> Expected: row skipped during import  
+
+- Row 49: Invalid timestamp  
+  -> Expected: row dropped before processing  
+
+- Rows 50–51: Duplicate readings (same site and timestamp)  
+  -> Expected: duplicate row skipped during import  
+
+[import_water_validation.csv](https://github.com/user-attachments/files/27382588/import_water_validation.csv)
+
+
+## Test
+
+The validation CSV was imported using the existing `import_water.py` script. For the purpose of testing, the CSV path in `config.py` was changed to point to the custom validation CSV
+
+During import:
+
+- Valid rows were inserted into the `water_readings` table
+- Missing measurement values were stored as `NULL`
+- Invalid or unrealistic measurement values were flagged with `sensor_fault = True`
+- Invalid, missing, or mismatched status values were recalculated and flagged
+- Invalid alert flag values were flagged
+- Invalid site IDs were ignored
+- Invalid timestamps were removed before processing
+- Duplicate readings with the same site and timestamp were skipped
+
+Rather than testing each row individually, test cases were grouped by behaviour to demonstrate that all validation rules worked correctly
+
+
+## Results
+
+## 1. Valid Rows Imported
+
+**Description:**  
+Verify that valid readings are imported into the database without being marked as faults
+
+**Rows Tested:**  
+
+- `2022-01-01 00:00:00` - valid normal reading  
+- `2022-01-01 02:15:00` - valid warning reading  
+- `2022-01-01 02:30:00` - valid critical reading
+- `2022-01-01 09:30:00` - lower boundary values  
+- `2022-01-01 09:45:00` - upper boundary values
+
+
+**Query Used:**  
+
+SELECT recorded_at, ph, turbidity_ntu, conductivity_uS_cm, wx_temp_c, wx_rain_mm_hr, status, sensor_fault 
+FROM water_readings 
+WHERE recorded_at 
+LIKE '2022-01-01 00:00:00%' OR recorded_at LIKE '2022-01-01 02:15:00%' OR recorded_at LIKE '2022-01-01 02:30:00%' OR recorded_at LIKE '2022-01-01 09:30:00%' OR recorded_at LIKE '2022-01-01 09:45:00%';
+
+
+**Expected Result:**  
+Valid readings should be inserted successfully with `sensor_fault = False`
+
+This includes:
+- A normal reading  
+- A valid warning reading  
+- A valid critical reading  
+- Boundary readings
+
+**Actual Result:**  
+The valid rows were imported successfully and were not marked as sensor faults (0 which means False)
+
+<img width="600" height="150" alt="image" src="https://github.com/user-attachments/assets/504994f9-816c-4f6f-8cbf-f246ab1385a3" />
+
+## 2. Status Recalculation
+
+**Description:**  
+Verify that incorrect status values are recalculated based on sensor thresholds
+
+**Rows Tested:**  
+
+- `2022-01-01 00:15:00`  
+- `2022-01-01 00:30:00`  
+- `2022-01-01 00:45:00`  
+- `2022-01-01 01:00:00`  
+- `2022-01-01 01:15:00`  
+- `2022-01-01 01:30:00`  
+- `2022-01-01 01:45:00`  
+- `2022-01-01 02:00:00`  
+
+**Query Used:**  
+SELECT recorded_at, ph, turbidity_ntu, conductivity_uS_cm, status, sensor_fault, fault_reason 
+FROM water_readings WHERE recorded_at >= '2022-01-01 00:15:00' AND recorded_at <= '2022-01-01 02:00:00.999999';
+
+**Expected Result:**  
+Statuses should be corrected and `sensor_fault = True` due to mismatch with threshold rules
+
+**Actual Result:**  
+Status's were changed and sensor fault and fault reason were updated accordingly
+
+<img width="600" height="250" alt="image" src="https://github.com/user-attachments/assets/06b80df4-4fe8-4b4b-9636-1c71626da9aa" />
+
+
+## 3. Missing Measurement Values
+
+**Description:**  
+Verify that missing values are stored as `NULL` and not treated as sensor faults
+
+**Rows Tested:**  
+
+- `2022-01-01 02:45:00`  
+- `2022-01-01 03:00:00`  
+- `2022-01-01 03:15:00`  
+- `2022-01-01 03:30:00`  
+- `2022-01-01 03:45:00`  
+- `2022-01-01 04:00:00`  
+- `2022-01-01 04:15:00`  
+- `2022-01-01 04:30:00`  
+- `2022-01-01 04:45:00`  
+
+**Query Used:**  
+SELECT recorded_at, ph, turbidity_ntu, conductivity_uS_cm, water_temperature_c, water_level_cm, light_lux, wx_temp_c, wx_rh_pct, wx_rain_mm_hr, sensor_fault 
+FROM water_readings 
+WHERE recorded_at >= '2022-01-01 02:45:00' AND recorded_at <= '2022-01-01 04:45:00.999999';
+
+**Expected Result:**  
+Values should appear as `NULL` and `sensor_fault = False`
+
+**Actual Result:**
+Sensor_fault was indeed 0 / False, however I wasn't seeing NULL appear. I double checked on another database viewer and it confirmed it was being stored as NULL
+
+<img width="600" height="200" alt="image" src="https://github.com/user-attachments/assets/28562169-9950-4bda-817f-7d40e116f3b6" />
+
+<img width="300" height="100" alt="image" src="https://github.com/user-attachments/assets/0f2aaaf1-1484-41a4-8ad8-8daa37b7bebd" />
+
+
+## 4. Impossible Measurement Values
+
+**Description:**  
+Verify that out of range values are flagged as sensor faults
+
+**Rows Tested:**  
+
+- `2022-01-01 05:00:00`  
+- ...
+- `2022-01-01 09:15:00` 
+
+**Query Used:**  
+SELECT recorded_at, ph, turbidity_ntu, conductivity_uS_cm, water_temperature_c, water_level_cm, light_lux, wx_temp_c, wx_rh_pct, wx_rain_mm_hr, sensor_fault, fault_reason 
+FROM water_readings 
+WHERE recorded_at >= '2022-01-01 05:00:00' AND recorded_at <= '2022-01-01 09:15:00.999999';
+
+**Expected Result:**  
+All rows should have `sensor_fault = True`.
+
+**Actual Result:**  
+All rows had sensor_fault = 1 (equal to True) as well as their fault_reason
+
+<img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/b763e4b3-e02f-423b-973c-94f01d19179a" />
+
+
+## 5. Status Validation
+
+**Description:**  
+Verify handling of missing, invalid, and mismatched status values
+
+**Rows Tested:**  
+
+- `2022-01-01 10:00:00`  
+- `2022-01-01 10:15:00`  
+- `2022-01-01 10:30:00`  
+- `2022-01-01 10:45:00`  
+
+**Query Used:**  
+SELECT recorded_at, turbidity_ntu, status, sensor_fault, fault_reason 
+FROM water_readings 
+WHERE recorded_at >= '2022-01-01 10:00:00' AND recorded_at <= '2022-01-01 10:45:00.999999';
+
+**Expected Result:**  
+Statuses should be corrected and `sensor_fault = True`
+
+**Actual Result:**  
+Statuses were indeed corrected and sensor fault was flagged 
+
+<img width="600" height="150" alt="image" src="https://github.com/user-attachments/assets/a3aff4dc-ad0c-43b6-964e-386237e47092" />
+
+## 6. Alert Flag Validation
+
+**Description:**  
+Verify that alert flags must be 0 or 1
+
+**Rows Tested:**  
+
+- `2022-01-01 11:00:00`  
+- `2022-01-01 11:15:00`  
+- `2022-01-01 11:30:00`  
+- `2022-01-01 11:45:00`  
+- `2022-01-01 12:00:00`  
+
+**Query Used:**  
+SELECT recorded_at, alert_triggered, alert_ph, alert_turbidity, alert_turbidity_crit, alert_conductivity, sensor_fault, fault_reason 
+FROM water_readings 
+WHERE recorded_at >= '2022-01-01 11:00:00' AND recorded_at <= '2022-01-01 12:00:00.999999';
+
+**Expected Result:**  
+Rows should have `sensor_fault = True` due to invalid alert flags
+
+**Actual Result:**  
+Sesnor fault was correctly flagged as True and the fault reasons were all correct to the issue, with the dodgy alert being changed to 0
+
+<img width="600" height="150" alt="image" src="https://github.com/user-attachments/assets/d1362fab-57fb-4f67-894e-676cc7a1f949" />
+
+## 7. Invalid Site IDs
+
+**Description:**  
+Verify that rows with invalid site IDs are skipped
+
+**Rows Tested:**  
+
+- `2022-01-01 12:15:00`  
+
+**Query Used:**  
+SELECT * FROM water_readings WHERE recorded_at LIKE '2022-01-01 12:15:00%';
+
+**Expected Result:**  
+No rows returned
+
+**Actual Result:**  
+No rows were returned
+
+<img width="300" height="100" alt="image" src="https://github.com/user-attachments/assets/771c547e-2a09-421a-bcdf-e5f6ad38959e" />
+
+## 8. Invalid Timestamps
+
+**Description:**  
+Verify that invalid timestamps are removed before import
+
+**Query Used:**  
+SELECT * FROM water_readings WHERE recorded_at IS NULL;
+
+**Expected Result:**  
+No rows returned.
+
+**Actual Result:**  
+No rows were returned
+
+<img width="300" height="110" alt="image" src="https://github.com/user-attachments/assets/63ece759-a916-47d0-8b39-2aa3afff7ca5" />
+
+
+## 9. Duplicate Readings
+
+**Description:**  
+Verify that duplicate readings are ignored
+
+**Rows Tested:**  
+
+- `2022-01-01 12:30:00`  
+
+**Query Used:**  
+SELECT recorded_at, COUNT(*) FROM water_readings WHERE recorded_at LIKE '2022-01-01 12:30:00%' GROUP BY recorded_at;
+
+**Expected Result:**  
+Count should be 1
+
+**Actual Result:**  
+Only 1 reading was stored correctly
+
+<img width="600" height="100" alt="image" src="https://github.com/user-attachments/assets/28b5064e-38b2-46e2-82b0-a830548b1d8b" />
+
+
+## Conclusion
+
+All the tests behaved as expected, confirming that the validation logic correctly enforces data rules while safely handling invalid and missing inputs
+
+
+
+
+***
+
+
 # alert_events Daatabase Table Validation Tests
 
 ## Overview
@@ -210,7 +571,7 @@ The validation CSV was designed to include a range of controlled scenarios, each
 
 [alert_events_validation.csv](https://github.com/user-attachments/files/27380025/alert_events_validation.csv)
 
-## Test Execution
+## Test
 
 The validation CSV was imported using the existing `import_water.py` script and the CSV Path in config.py was changed to alert_events_validation.csv for the purpose of the tests with this
 
