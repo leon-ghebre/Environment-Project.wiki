@@ -176,6 +176,10 @@ Correct error returned
 <img width="940" height="195" alt="image" src="https://github.com/user-attachments/assets/9bbacd9c-402b-46a6-bcd5-9042db3d980c" />
 
 
+## Link to Persona
+
+These export endpoint tests were linked to the researcher persona of Jack Wilshere, whose role means he requires reliable access to raw water quality monitoring data for external analysis and reporting. The tests focused on ensuring CSV exports were accurate, correctly filtered, and robust against invalid requests so that researchers could confidently use the exported datasets in third party processsing tools
+
 
 ***
 
