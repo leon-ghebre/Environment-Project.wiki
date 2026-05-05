@@ -370,3 +370,106 @@ Returns a 200 response with an empty list
 
 
 
+
+***
+
+
+
+# Testing - /GET Latest
+* Date: 5/5/26
+* Branch: backend-feature-issue-7-get-latest
+* Tester: Jay
+
+## Manual Tests
+
+## Test 1 - Get Latest Reading (A Valid Site)
+
+**Description:**  
+Test that the endpoint returns the most recent water quality reading for a valid site
+
+**Request:**  
+`/latest?site_code=site_upstream`
+
+**Expected Result:**  
+Returns a 200 response with a JSON object containing the latest reading
+
+Latest site_upstream response in the water_quality.csv file:
+
+31/12/2023 23:00 | site_upstream | 7.39 | 8.63 | 86.6 | 14.94 | 800 | 452 | warning | 1 | 0 | 1 | 0 | 0 | 17.79 | 97.1 | 11.28
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+
+
+Each response should include fields such as:
+`site_code`, `name`, `description`, `recorded_at`, `ph`, `turbidity_ntu`, `conductivity_uS_cm`, `water_temperature_c`, `water_level_cm`, `status`, `alert_triggered`, `sensor_fault`, `fault_reason`
+
+**Actual Result:**  
+
+- Latest reading was returned successfully  
+- Values returned match the ones of the latest sites reading in the CSV file
+
+<img width="700" height="300" alt="image" src="https://github.com/user-attachments/assets/7c304606-8fc5-4960-909e-760cce41686e" />
+
+
+
+## Test 2 - Missing site_code Parameter
+
+**Description:**  
+Test that the endpoint returns an error when no site_code is provided
+
+**Request:**  
+`/latest`
+
+**Expected Result:**  
+Returns a 400 response with an error message
+
+
+**Actual Result:**  
+
+- Correct error message returned telling that a site_code is required
+
+<img width="650" height="200" alt="image" src="https://github.com/user-attachments/assets/8d273a5d-032d-4f84-800c-bba67d17ddda" />
+
+
+## Test 3 - Invalid site_code
+
+**Description:**  
+Test that the endpoint handles an invalid site code
+
+**Request:**  
+`/latest?site_code=invalid_site`
+
+**Expected Result:**  
+Returns a 400 response with an error message
+
+
+**Actual Result:**  
+
+- Correct error message returned that the site is invalid
+
+<img width="650" height="200" alt="image" src="https://github.com/user-attachments/assets/e868f7ca-241f-49a1-ad51-8c57ab3c58ff" />
+
+
+
+## Test 4 - No Readings for Valid Site
+
+**Description:**  
+Test that the endpoint handles a valid site with no readings in the database
+
+For the purposes of this test, because there are only 3 valid sites, I got rid of all the `site_reservoir` readings so could test a valid site that has no readings
+
+**Request:**  
+`/latest?site_code=site_reservoir`
+
+**Expected Result:**  
+An error is returned saying the chosen site has no readings available
+
+
+**Actual Result:**  
+
+- Correct error message returned that there are no readings available for the valid site of site_reservoir
+
+<img width="600" height="200" alt="image" src="https://github.com/user-attachments/assets/08c7df8e-52f9-4846-8599-9272b8cdae0a" />
+
+
+
+
