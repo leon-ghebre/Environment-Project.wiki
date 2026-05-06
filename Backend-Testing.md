@@ -475,5 +475,59 @@ An error is returned saying the chosen site has no readings available
 <img width="600" height="200" alt="image" src="https://github.com/user-attachments/assets/08c7df8e-52f9-4846-8599-9272b8cdae0a" />
 
 
+# Testing - GET/summary Endpoint
+# Testing - Summary Endpoint
+* Date: 6/5/26
+* Branch: backend-feature-issue-8-GET/summary
+* Tester: Leon
 
+## Manual Tests
+
+### Test 1 - Get Summary for Valid Site
+* Description: Test that the endpoint returns the latest core water quality metrics for a valid site in a simplified low bandwidth response
+* Request: /summary?site_code=site_upstream
+* Expected: 200 response with JSON object containing only core fields: site_code, recorded_at, ph, turbidity_ntu, conductivity_uS_cm, water_temperature_c, status, alert_triggered. Weather columns, fault columns and individual alert flags should NOT be present.
+* Actual:
+```json
+{
+    "alert_triggered": true,
+    "conductivity_uS_cm": 276.6,
+    "ph": 7.37,
+    "recorded_at": "2022-07-17T22:00:00",
+    "site_code": "site_upstream",
+    "status": "warning",
+    "turbidity_ntu": 5.89,
+    "water_temperature_c": 9.7
+}
+```
+* Pass/Fail: Pass
+
+### Test 2 - Missing site_code Parameter
+* Description: Test that the endpoint returns an error when no site_code is provided
+* Request: /summary
+* Expected: 400 response with error message "site_code is required"
+* Actual: Correct 400 error returned
+* Pass/Fail: Pass
+
+### Test 3 - Invalid site_code
+* Description: Test that the endpoint handles an invalid site code that does not exist in the database
+* Request: /summary?site_code=fake_site
+* Expected: 400 response with error message "invalid site_code: fake_site"
+* Actual: Correct 400 error returned
+* Pass/Fail: Pass
+
+### Test 4 - Verify Low Bandwidth Response
+* Description: Test that the summary endpoint returns significantly fewer fields than /latest, confirming it is suitable for low bandwidth use. This directly addresses Lebo Xhosa's connectivity constraint — he needs the minimum data necessary to make an irrigation decision
+* Request 1: /summary?site_code=site_upstream
+* Request 2: /latest?site_code=site_upstream
+* Expected: /summary returns 8 fields. /latest returns full reading including weather, fault and individual alert columns
+* Actual: /summary returned 8 fields. /latest returned full reading. Summary response is significantly smaller — suitable for poor cellular connections
+* Pass/Fail: Pass
+
+### Test 5 - Verify Returns Most Recent Reading
+* Description: Test that /summary returns the most recent reading for the site and not an older one
+* Request: /summary?site_code=site_upstream
+* Expected: recorded_at should match the latest timestamp for site_upstream in the dataset
+* Actual: Returned the latest reading correctly
+* Pass/Fail: Pass
 
