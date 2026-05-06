@@ -474,6 +474,26 @@ An error is returned saying the chosen site has no readings available
 
 <img width="600" height="200" alt="image" src="https://github.com/user-attachments/assets/08c7df8e-52f9-4846-8599-9272b8cdae0a" />
 
+## Unit Tests
+
+- branch: issue-51-add-pytests-for-get-latest
+- file: tests/test_latest.py
+- Ran command: pytest tests/test_latest.py -v
+
+Results:
+* test_latest_returns_200 - Endpoint returns HTTP 200 for valid site - Pass
+* test_latest_returns_required_fields - Response contains all expected fields - Pass
+* test_latest_returns_correct_site_code - Correct site_code returned in response - Pass
+* test_latest_returns_most_recent_reading - Returns newest reading not older reading - Pass
+* test_latest_missing_site_code_returns_400 - Missing site_code returns HTTP 400 - Pass
+* test_latest_invalid_site_code_returns_400 - Invalid site_code returns HTTP 400 - Pass
+* test_latest_valid_site_with_no_readings_returns_404 - Valid site with no readings returns HTTP 404 - Pass
+* 7/7 tests passed
+
+<img width="600" height="150" alt="image" src="https://github.com/user-attachments/assets/80a76fea-aacf-4f4a-8170-0fde6e9cdff8" />
+
+
+
 
 # Testing - GET/summary Endpoint
 # Testing - Summary Endpoint
