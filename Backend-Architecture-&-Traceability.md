@@ -29,14 +29,13 @@ The system was later redesigned into a streaming-driven architecture which was c
 Instead of loading data through data_loader.py, readings are now imported once into the database and are accessed through a shared SessionLoca database session.
 
 ### Design Changes:
-Removed data_loader.py
-Replaced in memory dataframe sharing with SQL ORM queries
-Introduced persistent database access through SessionLocal
-Endpoints now query live database state directly
+* Removed data_loader.py
+* Replaced in memory dataframe sharing with SQL ORM queries
+* Introduced persistent database access through SessionLocal
+* Endpoints now query live database state directly
 
 ### Why we chose this updated architecture?
-This design more closely reflects a real world water quality monitoring system where the sensor readings arrive continuously over time.
-This improves scalability as endpoints no longer reload or reprocess the dataset on every request which improves the performance for large datasets.
+This design more closely reflects a real world water quality monitoring system where the sensor readings arrive continuously over time which improves scalability as endpoints no longer reload or reprocess the dataset on every request which improves the performance for large datasets.
 
 ### Impact on personas
 * Lebo Xhosa: The faster database backed responses improve low-bandwidth usability and allow future off-line caching support.
