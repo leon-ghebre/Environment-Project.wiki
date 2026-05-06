@@ -574,3 +574,22 @@ An error is returned saying the chosen site has no readings available
 <img width="1255" height="234" alt="Screenshot 2026-05-06 at 07 30 01" src="https://github.com/user-attachments/assets/85ae4f28-742e-4dad-93c6-62e1ba72e9bd" />
 
 
+# Testing - Streaming Simulation (simulate_stream.py)
+
+* Date: 06/05/26
+* Branch: backend-feature-issue-47-simulate-streaming
+* Tester: Leon
+
+## Manual Tests
+
+### Test 1 - Script Runs and Imports Batches
+* Description: Test that the script starts correctly, creates database tables if needed, and imports rows in batches with a delay between each one
+* Command: python -m scripts.simulate_stream
+* Expected: Script prints batch progress every 5 seconds showing 100 rows imported per batch
+* Actual: Correct output shown:
+<img width="1139" height="258" alt="Screenshot from 2026-05-06 17-57-31" src="https://github.com/user-attachments/assets/d4491401-370b-4032-bef4-82b56e7ac5ec" />
+
+* Pass/Fail: Pass
+
+
+
