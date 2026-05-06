@@ -40,3 +40,38 @@ To ensure that every developer runs the same linting tools automatically, the re
 This installs Black, Flake8, pytest and pre-commit and then registers the pre-commit hooks with Git. No developer will need to run any setup commands manually.
 
 This directly enforces the linting standards as described above. Because pre-commit hooks are installed automatically, Black and Flake8 run before every commit on every developer's machine without relying on anyone remembering to run them.
+
+
+## Continuous Integration (CI)
+
+We use GitHub Actions as a Continuous Integration (CI) tool to automatically run backend pytest tests whenever code is pushed or a pull request is opened
+
+The workflow configuration is stored in 
+`.github/workflows/backend-ci.yml`
+
+The workflow automatically:
+
+- installs backend dependencies
+- starts a clean Python environment
+- runs the backend pytest 
+
+This helps ensure that API endpoints continue working throughout development and reduces the risk of broken code being merged into shared branches
+
+This complements our local pre-commit hooks :
+
+- pre commit handles formatting and linting before commits
+- GitHub Actions verifies automated backend tests after pushes and pull requests
+
+The CI workflow runs automatically on GitHub after a push or pull request and can be viewed in the repository’s Actions tab. Each run shows
+
+- whether the workflow passed or failed
+- which pytest tests were executed
+- logs/output for each testing step
+
+<img width="600" height="200" alt="image" src="https://github.com/user-attachments/assets/edd24275-f894-413c-bc5d-f56b497aa464" />
+
+
+Developers can still run tests locally in the terminal using `pytest tests -v`
+
+Using CI also provides evidence that automated testing was integrated into the development workflow rather than only being run manually at the end of the project
+
