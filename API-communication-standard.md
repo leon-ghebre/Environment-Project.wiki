@@ -30,7 +30,7 @@ site_code
 ### Response: JSON
 { 
      "site_code": "site_upstream",
-     "recorded_at": "2023-12-31T23:45:00",
+     "timestamp": "2023-12-31T23:45:00",
      "ph": 7.2,
      "turbidity_ntu": 3.1,
      "conductivity_us_cm": 450.0,
@@ -69,7 +69,7 @@ site_code
 ### Response: JSON
 {
     "site_code": "site_upstream",
-    "recorded_at": "2023-12-31T23:45:00",
+    "timestamp": "2023-12-31T23:45:00",
     "ph": 7.2,
     "turbidity_ntu": 3.1,
     "conductivity_us_cm": 450.0,
@@ -101,7 +101,7 @@ const data = await response.json();
 
 // data is an array — plug directly into a chart library
 data.forEach(point => {
-    console.log(point.recorded_at); // "2023-01-01"
+    console.log(point.timestamp); // "2023-01-01"
     console.log(point.avg);         // 4.2
     console.log(point.min);         // 2.1
     console.log(point.max);         // 8.7
@@ -117,13 +117,13 @@ data.forEach(point => {
 ### Response: JSON
 [
     {
-        "recorded_at": "2023-01-01",
+        "timestamp": "2023-01-01",
         "avg": 7.2,
         "min": 6.8,
         "max": 7.6
     },
     {
-        "recorded_at": "2023-01-02",
+        "timestamp": "2023-01-02",
         "avg": 7.1,
         "min": 6.9,
         "max": 7.4
@@ -216,7 +216,7 @@ a.click();
 </a>
 
 * CSV columns: 
-* * recorded_at, site_code, ph, turbidity_ntu, conductivity_us_cm, water_temperature_c, water_level_cm, light_lux, status, alert_triggered, alert_ph, alert_turbidity, alert_turbidity_crit, alert_conductivity, wx_temp_c, wx_rh_pct, wx_rain_mm_hr, sensor_fault, fault_reason
+* * timestamp, site_code, ph, turbidity_ntu, conductivity_us_cm, water_temperature_c, water_level_cm, light_lux, status, alert_triggered, alert_ph, alert_turbidity, alert_turbidity_crit, alert_conductivity, wx_temp_c, wx_rh_pct, wx_rain_mm_hr, sensor_fault, fault_reason
 
 ## Error Responses:
 * 400 - Missing/Invalid Parameter - e.g. {"error": "site_code is required"}
