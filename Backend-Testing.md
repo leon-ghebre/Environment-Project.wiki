@@ -528,3 +528,18 @@ An error is returned saying the chosen site has no readings available
 
 * Pass/Fail: Pass
 
+## Unit Tests
+
+* File: tests/test_summary.py
+* Ran command: pytest tests/test_summary.py -v
+* Result: 8/8 passed
+* test_summary_returns_200 - Endpoint returns HTTP 200 - Pass
+* test_summary_returns_correct_site_code - site_code correct in response - Pass
+* test_summary_returns_latest_reading - Returns most recent reading not an older one - Pass
+* test_summary_returns_required_fields - All 8 required fields present in response - Pass
+* test_summary_excludes_weather_and_fault_fields - Weather and fault fields excluded for low bandwidth - Pass
+* test_summary_missing_site_code_returns_400 - Missing param returns 400 - Pass
+* test_summary_invalid_site_code_returns_400 - Invalid param returns 400 - Pass
+* test_summary_invalid_site_code_returns_error_message - Error response shape correct - Pass
+
+<img width="1266" height="268" alt="Screenshot 2026-05-06 at 06 39 44" src="https://github.com/user-attachments/assets/db6d69cf-608a-4bec-919c-2e7f4bceafbf" />
