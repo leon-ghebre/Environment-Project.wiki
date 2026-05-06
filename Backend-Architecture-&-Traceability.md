@@ -39,6 +39,6 @@ This design more closely reflects a real world water quality monitoring system w
 This improves scalability as endpoints no longer reload or reprocess the dataset on every request which improves the performance for large datasets.
 
 ### Impact on personas
-Lebo Xhosa: The faster database backed responses improve low-bandwidth usability and allow future off-line caching support.
-Jack Wilshere: The persistent structured storage improves large-scale querying, filtering, trend analysis and CSV export reliability.
-George Weah: The streaming-style alert generation better supports the rapid detection of abnormal readings and future real-time public health monitoring.
+* Lebo Xhosa: The faster database backed responses improve low-bandwidth usability and allow future off-line caching support.
+* Jack Wilshere: The persistent structured storage improves large-scale querying, filtering, trend analysis and CSV export reliability.
+* George Weah: The streaming-style alert generation better supports the rapid detection of abnormal readings and future real-time public health monitoring.
