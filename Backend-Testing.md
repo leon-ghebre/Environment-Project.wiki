@@ -543,3 +543,34 @@ An error is returned saying the chosen site has no readings available
 * test_summary_invalid_site_code_returns_error_message - Error response shape correct - Pass
 
 <img width="1266" height="268" alt="Screenshot 2026-05-06 at 06 39 44" src="https://github.com/user-attachments/assets/db6d69cf-608a-4bec-919c-2e7f4bceafbf" />
+
+# Testing - GET /timeseries
+
+* Date: 06/05/26
+* Branch: backend-feature-issue-11-get-timeseries
+* Tester: Leon
+
+
+## Unit Tests
+
+* File: tests/test_timeseries.py
+* Ran command: pytest tests/test_timeseries.py -v
+* Result: 14/14 passed
+
+* test_timeseries_returns_200 - Endpoint returns HTTP 200 with valid params - Pass
+* test_timeseries_returns_list - Response is a JSON array - Pass
+* test_timeseries_returns_correct_fields - Each object contains recorded_at, avg, min, max - Pass
+* test_timeseries_daily_aggregation - freq=D returns one row per day - Pass
+* test_timeseries_hourly_aggregation - freq=h returns one row per hour with no empty NaN buckets - Pass
+* test_timeseries_excludes_sensor_fault_rows - Faulty readings are excluded from aggregation - Pass
+* test_timeseries_default_metric_is_ph - Defaults to ph when no metric provided - Pass
+* test_timeseries_default_freq_is_daily - Defaults to daily when no freq provided - Pass
+* test_timeseries_date_range_filter - Only returns data within the selected date range - Pass
+* test_timeseries_missing_site_code_returns_400 - Missing site_code returns 400 - Pass
+* test_timeseries_invalid_site_code_returns_400 - Invalid site_code returns 400 - Pass
+* test_timeseries_invalid_metric_returns_400 - Invalid metric returns 400 - Pass
+* test_timeseries_invalid_freq_returns_400 - Invalid frequency returns 400 - Pass
+* test_timeseries_no_data_in_range_returns_404 - Date range with no data returns 404 - Pass
+<img width="1255" height="234" alt="Screenshot 2026-05-06 at 07 30 01" src="https://github.com/user-attachments/assets/85ae4f28-742e-4dad-93c6-62e1ba72e9bd" />
+
+
