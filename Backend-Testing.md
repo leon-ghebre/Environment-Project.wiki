@@ -373,6 +373,31 @@ Returns a 200 response with an empty list
 <img width="750" height="100" alt="image" src="https://github.com/user-attachments/assets/cb5a6542-9de6-46c0-934b-a36f2e01eac2" />
 
 
+## Unit Tests
+
+- file : tests/test_alerts.py
+- branch: backend-issue-53-testing-add-pytests-for-get-alerts
+- Ran command: pytest tests/test_alerts.py -v
+
+Results:
+* test_alerts_returns_200 - Endpoint returns HTTP 200 - Pass
+* test_alerts_returns_list - Response is a JSON list - Pass
+* test_alerts_returns_required_fields - All expected alert fields present in response - Pass
+* test_alerts_returns_alerts_newest_first - Alerts returned in descending timestamp order - Pass
+* test_alerts_filters_by_site_code - site_code filter returns only matching site alerts - Pass
+* test_alerts_invalid_site_code_returns_400 - Invalid site_code returns HTTP 400 - Pass
+* test_alerts_filters_by_warning_severity - severity=warning returns only warning alerts - Pass
+* test_alerts_filters_by_critical_severity - severity=critical returns only critical alerts - Pass
+* test_alerts_invalid_severity_returns_400 - Invalid severity returns HTTP 400 - Pass
+* test_alerts_filters_by_start_date - start date filter excludes older alerts - Pass
+* test_alerts_filters_by_end_date - end date filter excludes newer alerts - Pass
+* test_alerts_invalid_start_date_returns_400 - Invalid start date returns HTTP 400 - Pass
+* test_alerts_invalid_end_date_returns_400 - Invalid end date returns HTTP 400 - Pass
+* test_alerts_returns_value_and_unit - Sensor value and unit returned correctly for alert type - Pass
+
+
+<img width="550" height="250" alt="image" src="https://github.com/user-attachments/assets/5af070de-e823-4804-bd39-92d3949b9c1d" />
+
 
 
 ***
