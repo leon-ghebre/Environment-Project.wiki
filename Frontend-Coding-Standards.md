@@ -9,7 +9,7 @@
 ## Comment Format
 We use JSDoc style comments for JavaScript functions. This mirrors the Google style docstrings used in the backend and ensures that any developer can immediately understand what a function expects and returns without reading the full implementation.
 
-This format also links to our personas — for someone like Lebo Xhosa who relies on the dashboard to make time-critical water safety decisions, a misunderstood function like `loadAlerts()` could display incorrect or stale data at exactly the wrong moment. Clear comments reduce this risk.
+This format also links to our personas - for someone like Lebo Xhosa who relies on the dashboard to make time-critical water safety decisions, a misunderstood function like `loadAlerts()` could display incorrect or stale data at exactly the wrong moment. Clear comments reduce this risk.
 
 Every JavaScript function must have a JSDoc comment. Every HTML file must have a file-level comment at the top.
 
@@ -55,7 +55,7 @@ We use Prettier for automatic formatting to ensure consistent style regardless o
 ---
 
 ## File Structure
-Shared code that is used across multiple pages is extracted into a single file to avoid duplication. Theme variables and switching logic are the primary example — rather than repeating the same CSS variables and `setTheme()` function in every page, they live in dedicated shared files. Page-specific styles are kept inline in each HTML file's `<style>` block. Page-specific JavaScript is kept inline in each HTML file's `<script>` block. Only code that is genuinely shared across multiple pages is extracted into a separate static file.
+Shared code that is used across multiple pages is extracted into a single file to avoid duplication. Theme variables and switching logic are the primary example, rather than repeating the same CSS variables and `setTheme()` function in every page, they live in dedicated shared files. Page-specific styles are kept inline in each HTML file's `<style>` block. Page-specific JavaScript is kept inline in each HTML file's `<script>` block. Only code that is genuinely shared across multiple pages is extracted into a separate static file.
 
 Shared static files are referenced in templates using Flask's `url_for`:
 ```html
@@ -79,7 +79,7 @@ npx eslint assets/static/js/
 ---
 
 ## Development Environment
-Frontend files are served directly by Flask and do not require a separate build step or compilation process. No additional devcontainer configuration is needed beyond what the backend already provides — opening the repository in GitHub Codespaces gives developers immediate access to the full project including all frontend templates and static files.
+Frontend files are served directly by Flask and do not require a separate build step or compilation process. No additional devcontainer configuration is needed beyond what the backend already provides. Opening the repository in GitHub Codespaces gives developers immediate access to the full project including all frontend templates and static files.
 
 ---
 
@@ -91,4 +91,4 @@ Frontend code quality is maintained through two manual checks before merging int
 * Running ESLint locally on any changed JavaScript files to catch undefined variables, unused variables and syntax errors
 * Visually verifying pages in the browser across all three theme modes (light, dark, high contrast) after any change to shared files such as `theme.css` or `theme.js`
 
-This complements the backend CI approach — where the backend automates formatting and testing through pre-commit hooks and GitHub Actions, the frontend relies on ESLint checks and browser verification before pull requests are opened.
+This complements the backend CI approach where the backend automates formatting and testing through pre-commit hooks and GitHub Actions, the frontend relies on ESLint checks and browser verification before pull requests are opened.
