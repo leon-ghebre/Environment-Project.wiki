@@ -1,4 +1,4 @@
-``## **Naming Conventions:**
+## Naming Conventions:
 * Variables: snake_case (e.g. site_id, start_date, water_temp)
 * Functions: snake_case (e.g. filter_water_data(), get_trends())
 * Constants: UPPER_SNAKE_CASE (e.g. MAX_EXPORT_ROWS)
