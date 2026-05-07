@@ -25,6 +25,10 @@ Notes: I tested this manually via Codespaces port forwarding on live Flask serve
 * test_get_sites_returns_sorted - Site codes returned in alphabetical order - Pass
 <img width="556" height="221" alt="Screenshot 2026-05-04 at 04 47 09" src="https://github.com/user-attachments/assets/35626ef6-3a6e-4f24-8508-de517227d28e" />
 
+## Link to persona
+
+The /sites endpoint mainly supported Jack Wilshere’s need to compare readings across multiple monitoring locations, linking to US01. The tests checked that all monitoring sites were returned correctly and in a consistent alphabetical order so they could be displayed properly on the dashboard. This was important because the frontend depends on the site list to allow researchers to move between locations easily when comparing and analysing environmental patterns
+
 
 ***
 
@@ -201,7 +205,7 @@ Results:
 
 ## Link to Persona
 
-These export endpoint tests were linked to the researcher persona of Jack Wilshere, whose role means he requires reliable access to raw water quality monitoring data for external analysis and reporting. The tests focused on ensuring CSV exports were accurate, correctly filtered, and robust against invalid requests so that researchers could confidently use the exported datasets in third party processsing tools
+The /export endpoint linked directly to US 04, where Jack Wilshere needed to export the water quality monitoring datasets for use in external research tools. Most of the testing focused on whether the CSV output was actually usable in practice. I checked that the correct readings were exported when filters were applied and that the downloaded files still contained the timestamps and measurement values needed for analysis. We also tested bad inputs like invalid dates and missing site codes so the endpoint failed cleanly instead of returning misleading data. The acceptance criteria's for US 04 all successfully were met which helps researchers like Jack
 
 
 ***
@@ -420,6 +424,14 @@ Results:
 
 <img width="550" height="250" alt="image" src="https://github.com/user-attachments/assets/5af070de-e823-4804-bd39-92d3949b9c1d" />
 
+
+## Link to persona
+
+The /alerts endpoint linked mainly to US08, US09, and US11 because both Lebo Xhosa and George Weah depended on clear contamination warnings. A lot of the testing was based around filtering alerts properly and making sure invalid parameters returned proper errors. This was important because George needed to prioritise critical risks quickly, while Lebo needed simple warning information without having to interpret raw sensor readings
+
+
+
+
 ***
 
 # Testing - /GET Latest
@@ -532,6 +544,11 @@ Results:
 
 <img width="600" height="150" alt="image" src="https://github.com/user-attachments/assets/80a76fea-aacf-4f4a-8170-0fde6e9cdff8" />
 
+
+## Link to persona
+
+The /latest endpoint was mainly designed around Lebo’s need for simple and immediate information while working outdoors. The tests checked that the newest reading was always returned correctly and that invalid or missing site codes produced clear errors instead of crashing the system
+
 ***
 
 # Testing - GET/summary Endpoint
@@ -603,6 +620,14 @@ Results:
 
 <img width="1266" height="268" alt="Screenshot 2026-05-06 at 06 39 44" src="https://github.com/user-attachments/assets/db6d69cf-608a-4bec-919c-2e7f4bceafbf" />
 
+
+## Link to persona
+
+The /summary endpoint was strongly influenced by US07, where Lebo Xhosa needed a simple dashboard showing whether water was safe or unsafe without needing to interpret large amounts of technical data. The tests checked that only essential fields were returned and that unnecessary weather and fault data were excluded, helping keep the response simple for a low bandwidth use
+
+
+
+
 # Testing - GET /timeseries
 
 * Date: 06/05/26
@@ -632,6 +657,15 @@ Results:
 * test_timeseries_no_data_in_range_returns_404 - Date range with no data returns 404 - Pass
 <img width="1255" height="234" alt="Screenshot 2026-05-06 at 07 30 01" src="https://github.com/user-attachments/assets/85ae4f28-742e-4dad-93c6-62e1ba72e9bd" />
 
+
+## Link to persona
+
+The /timeseries endpoint linked mainly to US03 and US10, where both Jack Wilshere and George Weah needed to investigate historical water quality trends over time. Testing covered aggregation, filtering, invalid parameters, and missing data handling to make sure the frontend trend charts were based on accurate backend calculations   
+
+
+
+
+
 ***
 
 # Testing - Streaming Simulation (simulate_stream.py)
@@ -653,3 +687,12 @@ Results:
 
 
 
+
+
+***
+
+
+## Overall link to personas
+
+
+Overall, the backend tests were designed around the actual user needs identified during the early project stages. Lebo’s requirements influenced testing around summaries, latest readings, and alerts, while Jack’s requirements influenced exports, filtering, and historical analysis. George’s stories mainly influenced alert severity handling and contamination monitoring. Because of this, the testing was not just about checking whether the endpoints worked, but also whether the system was actually useful for the different users and the decisions they needed to make
