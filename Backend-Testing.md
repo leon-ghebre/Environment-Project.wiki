@@ -28,7 +28,7 @@ Notes: I tested this manually via Codespaces port forwarding on live Flask serve
 
 ***
 
-# Testing - Export Endpoint
+# Testing - GET/export Endpoint
 * Date: 4/5/26
 * Branch: backend-feature-issue-16-export-csv
 * Tester: Jay
@@ -199,8 +199,6 @@ Results:
 
 <img width="600" height="200" alt="image" src="https://github.com/user-attachments/assets/da646c59-5907-44fe-b08a-aec3d41e7722" />
 
-
-
 ## Link to Persona
 
 These export endpoint tests were linked to the researcher persona of Jack Wilshere, whose role means he requires reliable access to raw water quality monitoring data for external analysis and reporting. The tests focused on ensuring CSV exports were accurate, correctly filtered, and robust against invalid requests so that researchers could confidently use the exported datasets in third party processsing tools
@@ -209,7 +207,7 @@ These export endpoint tests were linked to the researcher persona of Jack Wilshe
 ***
 
 
-# Testing - /GET Alerts
+# Testing - GET /alerts
 * Date: 4/5/26
 * Branch: backend-feature-issue-13-alerts
 * Tester: Jay
@@ -341,8 +339,6 @@ Returns a 400 response with the error message "Invalid severity"
 
 <img width="600" height="150" alt="image" src="https://github.com/user-attachments/assets/66c3fe5e-7638-4446-86e2-8b4e6d4af06d" />
 
-
-
 ## Test 8 - Invalid Start Date
 
 **Description:**  
@@ -424,11 +420,7 @@ Results:
 
 <img width="550" height="250" alt="image" src="https://github.com/user-attachments/assets/5af070de-e823-4804-bd39-92d3949b9c1d" />
 
-
-
 ***
-
-
 
 # Testing - /GET Latest
 * Date: 5/5/26
@@ -453,7 +445,6 @@ Latest site_upstream response in the water_quality.csv file:
 31/12/2023 23:00 | site_upstream | 7.39 | 8.63 | 86.6 | 14.94 | 800 | 452 | warning | 1 | 0 | 1 | 0 | 0 | 17.79 | 97.1 | 11.28
 -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
 
-
 Each response should include fields such as:
 `site_code`, `name`, `description`, `recorded_at`, `ph`, `turbidity_ntu`, `conductivity_uS_cm`, `water_temperature_c`, `water_level_cm`, `status`, `alert_triggered`, `sensor_fault`, `fault_reason`
 
@@ -463,8 +454,6 @@ Each response should include fields such as:
 - Values returned match the ones of the latest sites reading in the CSV file
 
 <img width="700" height="300" alt="image" src="https://github.com/user-attachments/assets/7c304606-8fc5-4960-909e-760cce41686e" />
-
-
 
 ## Test 2 - Missing site_code Parameter
 
@@ -543,8 +532,7 @@ Results:
 
 <img width="600" height="150" alt="image" src="https://github.com/user-attachments/assets/80a76fea-aacf-4f4a-8170-0fde6e9cdff8" />
 
-
-
+***
 
 # Testing - GET/summary Endpoint
 # Testing - Summary Endpoint
@@ -644,6 +632,7 @@ Results:
 * test_timeseries_no_data_in_range_returns_404 - Date range with no data returns 404 - Pass
 <img width="1255" height="234" alt="Screenshot 2026-05-06 at 07 30 01" src="https://github.com/user-attachments/assets/85ae4f28-742e-4dad-93c6-62e1ba72e9bd" />
 
+***
 
 # Testing - Streaming Simulation (simulate_stream.py)
 
