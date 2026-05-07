@@ -46,14 +46,12 @@ The devcontainer automatically installs the backend development tools used acros
 This approach directly enforces the backend coding standards described above. Since the pre-commit hooks are installed automatically as part of the container setup, Black and Flake8 run automatically before every commit on every developer’s machine. This removes reliance on developers remembering to manually run formatting or linting commands and helps ensure consistent code quality, formatting, and validation standards throughout the project lifecycle.
 
 ### .devcontainer configuration:
-
-`{`
-
-`   "name": "Water Quality Backend",`
-
-`   "postCreateCommand": "pip install -r backend/requirements_dev.txt && cd backend && pre-commit install"`
-
-`}`
+```json
+{
+    "name": "Water Quality Backend",
+    "postCreateCommand": "pip install -r backend/requirements_dev.txt && cd backend && pre-commit install"
+}
+```
 
 ***
 
