@@ -34,13 +34,20 @@ In backend folder:
 
 ## Development Environment
 
-To ensure that every developer runs the same linting tools automatically, the repository includes a devcontainer configuration at .devcontainer/devcontainer.json. When the repository is opened in github codespaces, the container automatically runs: 
-* cd backend && pip install -r requirements_dev.txt && pre-commit install
+Development Environment
 
-This installs Black, Flake8, pytest and pre-commit and then registers the pre-commit hooks with Git. No developer will need to run any setup commands manually.
+To ensure that every developer uses the exact same development environment and tooling configuration, the repository includes a devcontainer setup located at .devcontainer/devcontainer.json. When the repository is opened in GitHub Codespaces, or another compatible devcontainer environment, the container is automatically built with all required backend tooling already configured. During container creation, setup commands automatically run to install the development dependencies from requirements_dev.txt and register the Git pre-commit hooks. This means developers do not need to manually install packages, configure linting tools, or set up Git hooks themselves before contributing to the project.
 
-This directly enforces the linting standards as described above. Because pre-commit hooks are installed automatically, Black and Flake8 run before every commit on every developer's machine without relying on anyone remembering to run them.
+The devcontainer automatically installs the backend development tools used across the project, including Black, Flake8, pytest, and pre-commit. Because this setup is built directly into the container configuration, every developer receives identical Python tooling versions, formatting rules, linting behaviour, and pre-commit enforcement without requiring any manual configuration steps. This ensures the development environment remains fully consistent across the team regardless of the machine or operating system being used.
 
+This approach directly enforces the backend coding standards described above. Since the pre-commit hooks are installed automatically as part of the container setup, Black and Flake8 run automatically before every commit on every developer’s machine. This removes reliance on developers remembering to manually run formatting or linting commands and helps ensure consistent code quality, formatting, and validation standards throughout the project lifecycle.
+
+Example devcontainer configuration:
+
+{
+    "name": "Water Quality Backend",
+    "postCreateCommand": "pip install -r backend/requirements_dev.txt && cd backend && pre-commit install"
+}
 
 ## Continuous Integration (CI)
 
