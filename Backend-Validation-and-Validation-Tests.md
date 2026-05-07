@@ -704,3 +704,12 @@ No unlinked alert events were found
 The alert_events validation confirms that alerts are generated correctly from imported readings. The table includes the expected alert types, warning and critical severities, readable messages, and valid links back to source readings 
 
 
+# Conclusion of Section
+
+This section shows how validation was considered across the backend rather than only in one part of the system. Validation was added during CSV import, alert generation and database storage to make sure incorrect or unrealistic data did not affect the dashboard or produce misleading alerts.
+
+A large part of the testing focused on edge cases and bad inputs, especially since environmental sensor data is often incomplete or can sometimes be  unreliable in real systems. We tested things like impossible readings, duplicate rows, invalid timestamps, and broken status values to make sure the backend handled them safely instead of crashing or storing bad data.
+
+
+Although the project did not include accounts or authentication, there was still consideration of security through careful validation and safe handling of invalid data. Imported readings were checked before being stored and database relationships were enforced so faulty or inconsistent data could not silently affect the dashboard. This helped keep the system reliable and reduced the chance of misleading readings appearing in alerts or historical trends
+
