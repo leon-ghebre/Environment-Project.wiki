@@ -5,10 +5,11 @@
 * Classes: PascalCase (e.g. WaterQualityFilter)
 * Files: snake_case (e.g. water_quality.py) - exceptions: ".pre-commit-config.yaml" as hyphens are mandates by the pre-commit tool.
 
+***
+
 ## **Docstring Format**
 We are using Google style docstrings - this is because they're more compact that numpy style and more structured than plain docstrings since the explicit args/returns/raises sections immediately clarifies what the function expects and produces to anyone reading the code. 
 This format also links to our personas, for someone like Lebo Xhosa who is a non-tech native that makes time-critical decisions, a future developer could misunderstand what a function like filter_water_data() returns, introducing a bug. This would lead to Lebo getting incorrect safety information at exactly the moment he needs it to be correct. Clear docstrings reduce this probability.
-
 
 Every file, class and function must have a docstring.
 
@@ -23,6 +24,8 @@ For files (top level):
 2. Description
 3. Which personas are covered and how specifically in this file
 
+***
+
 ## **Linting**
 - Using flake8 to catch things like unused imports, undefined variables, and line length being too long etc and black to rewrite code to be consistent. Black over other tools because it's non configurable so it'll produce an identical style regardless of who is writing the code.
 
@@ -32,9 +35,9 @@ In backend folder:
 * setup.cfg is the flake8 configuration
 * pyproject.toml is the black configuration
 
-## Development Environment
+***
 
-Development Environment
+## Development Environment
 
 To ensure that every developer uses the exact same development environment and tooling configuration, the repository includes a devcontainer setup located at .devcontainer/devcontainer.json. When the repository is opened in GitHub Codespaces, or another compatible devcontainer environment, the container is automatically built with all required backend tooling already configured. During container creation, setup commands automatically run to install the development dependencies from requirements_dev.txt and register the Git pre-commit hooks. This means developers do not need to manually install packages, configure linting tools, or set up Git hooks themselves before contributing to the project.
 
@@ -42,12 +45,14 @@ The devcontainer automatically installs the backend development tools used acros
 
 This approach directly enforces the backend coding standards described above. Since the pre-commit hooks are installed automatically as part of the container setup, Black and Flake8 run automatically before every commit on every developer’s machine. This removes reliance on developers remembering to manually run formatting or linting commands and helps ensure consistent code quality, formatting, and validation standards throughout the project lifecycle.
 
-.devcontainer configuration:
+### .devcontainer configuration:
 
 * {
-*     "name": "Water Quality Backend",
-*     "postCreateCommand": "pip install -r backend/requirements_dev.txt && cd backend && pre-commit install"
+*  "name": "Water Quality Backend",
+*  "postCreateCommand": "pip install -r backend/requirements_dev.txt && cd backend && pre-commit install"
 * }
+
+***
 
 ## Continuous Integration (CI)
 
@@ -76,7 +81,6 @@ The CI workflow runs automatically on GitHub after a push or pull request and ca
 - logs/output for each testing step
 
 <img width="600" height="200" alt="image" src="https://github.com/user-attachments/assets/edd24275-f894-413c-bc5d-f56b497aa464" />
-
 
 Developers can still run tests locally in the terminal using `pytest tests -v`
 
