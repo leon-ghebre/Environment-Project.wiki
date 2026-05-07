@@ -48,8 +48,11 @@ This approach directly enforces the backend coding standards described above. Si
 ### .devcontainer configuration:
 
 `{`
+
 `"name": "Water Quality Backend",`
+
 `"postCreateCommand": "pip install -r backend/requirements_dev.txt && cd backend && pre-commit install"`
+
 `}`
 
 ***
