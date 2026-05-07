@@ -243,6 +243,8 @@ The validation CSV was designed to include a range of cscenarios, with each row 
 
 [import_water_validation.csv](https://github.com/user-attachments/files/27382588/import_water_validation.csv)
 
+**Note: This custom CSV validation data was created with the help of Copilot to save time**
+
 
 ## Test
 
@@ -570,6 +572,9 @@ The validation CSV was designed to include a range of controlled scenarios, each
   -> Expected: duplicate row skipped during import  
 
 [alert_events_validation.csv](https://github.com/user-attachments/files/27380025/alert_events_validation.csv)
+
+
+**Note: This custom CSV validation data was created with the help of Copilot to save time, under the amber assignment rating for AI use**
 
 ## Test
 
