@@ -1,2 +1,2 @@
 Add incremental changes to wireframes here with annotations of key design choices such as colours, icons, contrast etc as well as link to persona
-<img width="3531" height="500" alt="image" src="https://github.com/user-attachments/assets/331065ed-3e42-4032-bb0a-8081679bdb89" />
+<img width="3531" height="400" alt="image" src="https://github.com/user-attachments/assets/331065ed-3e42-4032-bb0a-8081679bdb89" />
