@@ -73,9 +73,11 @@ Fields:
 
 # Updated Database Design #2
 
-[picture]
+<img width="600" height="500" alt="image" src="https://github.com/user-attachments/assets/026439dd-e9fe-4bf0-a70a-79ed17fc8e84" />
+
 
 ## Added:
 * message (string, not null): Explanation of the alert
 
-> The message field was added to make sure that alerts can be presented in a clear, and non technical way rather than as flags (e.g. alert_turbidity_crit). When considering the persona of Lebo Xhosa, who needs to quickly understand water safety without technical knowledge, it became clear that simply returning alert types and severity would not be sufficient enough. This change allows the backend to provide simple explanations such as 'Critical turbidity level detected. Water may be unsafe', which will improve usability and reducing the risk of misinterpretation. This also links to issue #15
+> The message field was added to make sure that alerts can be presented in a clear, and non technical way rather than as flags (e.g. alert_turbidity_crit). When considering the persona of Lebo Xhosa, who needs to quickly understand water safety without technical knowledge, it became clear that simply returning alert types and severity would not be sufficient enough. This change allows the backend to provide simple explanations such as 'Critical turbidity level detected. Water may be unsafe', which will improve usability and reducing the risk of misinterpretation. This also links to issue #15. Also made sure in diagram values were floats not decimals 
+
