@@ -175,6 +175,31 @@ Correct error returned
 
 <img width="940" height="195" alt="image" src="https://github.com/user-attachments/assets/9bbacd9c-402b-46a6-bcd5-9042db3d980c" />
 
+## Unit Tests
+
+- file: tests/test_export.py
+- branch: backend-issue-55-add-pytests-for-get-export
+- Ran command: pytest tests/test_export.py -v
+
+Results:
+* test_export_returns_200 - Endpoint returns HTTP 200 for valid export request - Pass
+* test_export_returns_csv_content_type - Response is returned as CSV content - Pass
+* test_export_returns_attachment_filename - Response includes downloadable CSV filename - Pass
+* test_export_returns_csv_header - CSV header matches expected export columns - Pass
+* test_export_returns_csv_rows - CSV contains expected reading rows - Pass
+* test_export_orders_rows_by_timestamp_ascending - Readings returned oldest first - Pass
+* test_export_filters_by_start_date - start date filter excludes older readings - Pass
+* test_export_filters_by_end_date - end date filter excludes newer readings - Pass
+* test_export_filename_includes_date_filters - Filename includes selected date filters - Pass
+* test_export_missing_site_code_returns_400 - Missing site_code returns HTTP 400 - Pass
+* test_export_invalid_start_date_returns_400 - Invalid start date returns HTTP 400 - Pass
+* test_export_invalid_end_date_returns_400 - Invalid end date returns HTTP 400 - Pass
+* test_export_no_data_returns_404 - No matching data returns HTTP 404 - Pass
+* 13/13 tests passed
+
+<img width="600" height="200" alt="image" src="https://github.com/user-attachments/assets/da646c59-5907-44fe-b08a-aec3d41e7722" />
+
+
 
 ## Link to Persona
 
@@ -394,6 +419,7 @@ Results:
 * test_alerts_invalid_start_date_returns_400 - Invalid start date returns HTTP 400 - Pass
 * test_alerts_invalid_end_date_returns_400 - Invalid end date returns HTTP 400 - Pass
 * test_alerts_returns_value_and_unit - Sensor value and unit returned correctly for alert type - Pass
+* 14/14 tests passed
 
 
 <img width="550" height="250" alt="image" src="https://github.com/user-attachments/assets/5af070de-e823-4804-bd39-92d3949b9c1d" />
