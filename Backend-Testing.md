@@ -688,6 +688,36 @@ The /timeseries endpoint linked mainly to US03 and US10, where both Jack Wilsher
 
 
 
+***
+
+
+## Continuous Integration in Github Actions
+
+Github Actions was added during the later stages of backend development to automatically run the pytest tests whenever changes were pushed or pull requests were opened. Earlier backend work was tested manually while the main routes and validation logic were still being built, but once more automated tests had been added it made sense to integrate them into a CI workflow as well.
+
+This was useful because a lot of the backend routes depended on similar filtering and validation logic, so changing one area could sometimes affect something else without immediately noticing. Running the tests automatically helped catch issues earlier and made it easier to check that existing functionality still worked after new changes were merged.
+
+The workflow was mainly used alongside the automated tests for:
+
+- /latest
+- /alerts
+- /export
+
+These checks were good proof in our pull requests that the tests were successful
+
+Also, the Github Actions checks could be viewed directly on pull requests and in the repository Actions tab, making it easier to confirm whether backend changes had passed the automated tests before merging 
+
+<img width="600" height="200" alt="image" src="https://github.com/user-attachments/assets/6d8db853-8454-43e6-afba-a1312f9b9666" />
+
+<img width="600" height="200" alt="image" src="https://github.com/user-attachments/assets/bb166b41-1a50-40d7-994c-c33c342a602a" />
+
+
+
+
+
+
+
+
 
 ***
 
