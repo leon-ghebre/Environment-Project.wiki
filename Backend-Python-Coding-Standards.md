@@ -1,4 +1,4 @@
-## **Naming Conventions:**
+``## **Naming Conventions:**
 * Variables: snake_case (e.g. site_id, start_date, water_temp)
 * Functions: snake_case (e.g. filter_water_data(), get_trends())
 * Constants: UPPER_SNAKE_CASE (e.g. MAX_EXPORT_ROWS)
@@ -47,10 +47,10 @@ This approach directly enforces the backend coding standards described above. Si
 
 ### .devcontainer configuration:
 
-* {
-*  "name": "Water Quality Backend",
-*  "postCreateCommand": "pip install -r backend/requirements_dev.txt && cd backend && pre-commit install"
-* }
+`{`
+`"name": "Water Quality Backend",`
+`"postCreateCommand": "pip install -r backend/requirements_dev.txt && cd backend && pre-commit install"`
+`}`
 
 ***
 
