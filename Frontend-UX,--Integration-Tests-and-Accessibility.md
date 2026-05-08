@@ -415,7 +415,7 @@ The tests below focus more on the overall usability and user experience of the s
 ***
 
 
-# UX Test 1 - Technical User / Researcher Style User
+# UX Test 1 - Technical User / Researcher Style User (P1)
 
 This UX test was carried out using a more technical style user, similar to the Jack Wilshere researcher persona. The participant was comfortable using dashboards, graphs, filters, and exported datasets, so the main focus was on workflow, readability, graph usability, and how easy the system was to analyse data with.
 
@@ -524,7 +524,7 @@ This testing also helped identify a few smaller usability issues and possible fu
 ***
 
 
-## UX Test 2 – Less Technical User (Similar to Lebo Xhosa)
+## UX Test 2 – Less Technical User (Similar to Lebo Xhosa) (P2)
 
 This UX test was done with a less technical user to see how easy the system was to understand without much explanation beforehand. The testing mainly focused on the dashboard, alerts, mobile layout, and whether important information could be found quickly.
 
@@ -634,7 +634,7 @@ This testing also highlighted a few useful improvements that could make the syst
 
 
 
-# UX Test 3 – Accessibility and Keyboard Navigation Testing
+# UX Test 3 – Accessibility and Keyboard Navigation Testing (P3)
 
 This UX test focused on accessibility features within the system, mainly looking at keyboard navigation and screen reader behaviour. The testing checked whether important workflows could still be completed without relying fully on a mouse
 
@@ -742,6 +742,69 @@ During UX Test P1, it was also noticed that the alert sensor filter wording was 
 The wording was updated afterwards so the filter labels and displayed results matched more consistently across the interface
 
 <img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/a5a7143e-6b8c-4c24-b696-9f47a19d455d" />
+
+
+## Dashboard Reading Colour Improvements
+
+During UX Test P2 (non technical commnity user similar to Lebo), feedback was given that although the dashboard readings were easy to read, it was not always obvious what measurements such as pH or turbidity actually meant in terms of water safety.
+
+The participant mentioned that clearer colour indicators would help quickly show whether a reading was safe or potentially concerning without needing technical knowledge about the measurement itself.
+
+Based on this feedback, colour coded measurement values were added to the main dashboard cards. Readings now visually indicate safer or more concerning values more clearly, helping users quickly understand the condition of the water at a glance. 
+
+To be clear, green means safe for drinking and use, yellow is to use with caution, and red is to not use that water at all currently.
+
+This improvement was especially useful for non technical users such as farmers or members of the public who may need to make quick decisions without fully understanding the technical meaning of each sensor reading.
+
+<img width="600" height="200" alt="image" src="https://github.com/user-attachments/assets/676193b5-6dd8-407a-85d6-79371f8ec2bd" />
+
+
+
+# Final UX Feedback After Improvements
+
+After the main UX testing and UI improvements were completed, both participants were briefly asked to review the updated features that had been changed based on their earlier feedback.
+
+The goal of this final check was to see whether the improvements actually helped usability and addressed the original concerns raised during testing
+
+
+
+## P1 Follow Up Feedback (Technical / Research Focused User)
+
+### Reviewed Features
+- updated export page layout
+- Simplified export filtering
+- Improved alert wording consistency
+
+### Feedback
+
+P1 immediately noticed that the export section looked more balanced and cleaner compared to before. They mentioned that centering the export settings made the page feel more professional and easier to focus on.
+
+The updated export filtering also worked correctly during testing, just by deleting the 'last ... days' filters, fixing the earlier issue where some preset date ranges were not filtering data properly.
+
+The updated alert wording was also noticed, with P1 happy it now looked consistent
+
+### Result
+
+The updated changes successfully addressed the usability concerns originally raised during UX Test P1
+
+
+## P2 Follow Up Feedback (Non Technical / General User)
+
+### Reviewed Features
+- Dashboard colour coded readings
+
+### Feedback
+
+P2 responded positively to the updated colour coded dashboard readings and said it was now much easier to quickly understand whether values looked safe or concerning without needing to fully understand measurements such as pH or turbidity
+
+The participnt also mentioned that the colours helped important readings stand out much more clearly and made the dashboard easier to quickly understand at a glance
+
+### Result
+
+The updated dashboard improvements helped make the system more understandable for non technical users and improved quick readability of important information, important for someone like Lebo. 
+
+
+
 
 
 
