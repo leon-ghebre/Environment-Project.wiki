@@ -557,19 +557,117 @@ The participant was asked to export filtered water quality data using the Export
 
 ---
 
-# Overall UX Findings
+# Overall UX Findings For P1
 
 Overall, the participant found the system easy to navigate and straightforward to use, especially when working with larger datasets and graphs. Features such as the colour coded filters, graph interactions, hover tooltips, and export functionality were all viewed positively and suited the needs of a more technical user similar to the Jack Wilshere researcher persona.
 
 This testing also helped identify a few smaller usability issues and possible future improvements. These included wording inconsistencies within the alerts page, readability when lots of measurements are displayed together, and improvements to the preset export date range filters. Although these issues did not stop the system from functioning correctly, documenting them helped highlight realistic refinements that could improve the user experience further in future versions of the project.
- 
 
- 
- 
 
- 
-
- 
 
  
 ***
+
+
+## UX Test 2 – Less Technical User (Similar to Lebo Xhosa)
+
+This UX test was done with a less technical user to see how easy the system was to understand without much explanation beforehand. The testing mainly focused on the dashboard, alerts, mobile layout, and whether important information could be found quickly.
+
+The participant was given tasks similar to how someone like Lebo might realistically use the system day to day, especially when checking whether water is safe to use or if there are any important alerts.
+
+---
+
+## Task 1 – Check Current Water Quality
+
+### Task
+The participant was asked to
+- open the dashboard
+- change monitoring sites
+- check the latest readings
+- use the graph to understand trends
+
+### Notes and Observations
+- Took a few seconds to find the monitoring site dropdown, but found it without help
+- Said the layout was simple to read and the colours worked well throughout the dashboard
+- Quickly understood the graph and noticed the hover feature almost immediately so they could inspect measurements more closely
+- Liked being able to switch between hourly and daily graph views
+- Mentioned that the dashboard felt clean and not overloaded with information
+- Was not fully sure what measurements such as pH or turbidity actually meant in terms of water safety
+- Asked what would count as a 'good' reading for each measurement, before noticing the threshold information underneath
+- Suggested that stronger colour coding around the readings themselves could help users instantly understand if values are safe or unsafe without needing any technical knowledge
+
+### Feedback and Improvements
+The participant was able to understand and use the dashboard fairly quickly without needing instructions. The layout and graph interactions worked well, although clearer visual indicators around safe and unsafe readings could help less technical users understand the measurements faster without needing to know technical terms such as pH or turbidity
+
+
+***
+
+
+## Task 2 – Find Important Alerts
+
+### Task
+The participant was asked to:
+- move to the Alert Log page
+- filter alerts by severity and site
+- investigate alerts from different sensors
+- use the date filters
+
+### Notes and Observations
+- Moved to the Alert Log page fairly quickly
+- Mentioned the menu selector could maybe be slightly bigger, although they also said their eyesight was not the best
+- Understood the severity dropdown immediately and liked the colour coding
+- Used the site and sensor filters without help
+- Liked the clickable calendar selector because it meant dates did not need to be typed manually
+- Mentioned, similar to the first participant, that it would be good if severity colours also appeared more clearly within the results table itself
+- Said the alert table became slightly crowded when lots of alerts were shown
+- Mentioned that the page felt slightly slow with larger amounts of data visible. Asked whether pages might help solve this issue and they said yes
+- Liked the summary information at the top showing the number of alerts and said that probably explained why larger results took slightly longer to load
+- Said the filtering system felt similar, if not easier, than filters used on online shopping websites
+
+### Feedback and Improvements
+The alert filtering system was easy to use and the colour coding helped make information stand out quickly. Some improvements around readability could still help, especially when large amounts of alert data are shown all at once
+
+
+***
+
+
+## Task 3 – Mobile / Smaller Screen Testing
+
+### Task
+The participant was shown the system using Chrome Dev Tools mobile simulation on an iPhone XR sized layout and asked to
+- navigate between pages
+- use filters
+- view graphs and alerts
+- test how the system behaved offline
+
+### Notes and Observations
+- An iPhone sized layout similar to the participantss own iPhone XR was used
+- Immediately noticed that the graph area felt quite cramped on the smaller display
+- Didnt seem to struggle navigating the system and in some cases actually appeared faster than on desktop
+- Mentioned that buttons and filters being larger and more centralised made them easier to use on mobile
+- Nothing appeared merged together or difficult to read
+- Read information out loud while navigating, which suggested the pages were still easy to follow visually
+- Only small issue noticed was on the alerts page where some severity text became slightly cut off on the smaller layout
+- Offline mode was then enabled using browser tools where the participnt quickly realised the graphs weren't loading
+- Said that for someone like them, the graphs were less important than the main dashboard information
+- Felt that as long as the latest readings and alerts remained visible on the main page, the system was still useful
+- Tried opening other pages while offline and noticed they no longer loaded properly
+- Said that for a less technical user, this probably would not matter too much as long as the important information stayed available on the dashboard
+
+
+<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/1ee72bba-ec9c-4ab7-8826-a2b5219d6b87" />
+<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/8ff59a07-460b-4870-96ec-7dcfc8c76d44" />
+<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/d9da9975-1d82-467a-822b-a5ecee0abf2b" />
+<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/0b3e8619-1a1a-4f33-b172-a71378dbdbb1" />
+<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/6d0b6941-2d6b-4248-b476-1b90b4284677" />
+
+
+### Feedback and Improvements
+The system remained usable on smaller mobile layouts, especially for simple workflows such as checking readings and alerts. Graphs became harder to read on very small screens and some alert text became slightly cramped, although the overall navigation and main dashboard information still remained accessible.
+
+
+## Overall Feedback From UX Test 2
+
+Overall, the less technical participant was still able to use the main parts of the system without needing much explanation. Features such as the colour coding, filtering, dropdowns, and simple dashboard layout helped make the system feel relaxed and easy to navigate
+
+This testing also highlighted a few useful improvements that could make the system even clearer for non technical users, such as stronger visual indicators for safe and unsafe readings, slightly cleaner mobile graph layouts, and improvements to handling large alert tables. However despite this, the participant was still able to complete all main tasks successfully and understood for the most part the most important information the system was presenting
