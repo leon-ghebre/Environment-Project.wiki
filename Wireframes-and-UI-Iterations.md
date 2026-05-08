@@ -50,7 +50,20 @@ Finally, the export page was added as part of the reporting and analysis extensi
 
 
 
+## UX Testing and Final Improvements From Feedback
 
+After the main dashboard pages had been developed, further UX testing was carried out before the final version of the system was completed. The aim of these tests was to identify smaller usability issues and see whether participants, similar to the personas of the project, could understand and navigate the system easily.
+
+One issue identified during testing was that the export section appeared too small and difficult to notice quickly. The export controls were later centred and enlarged to make downloading CSV data more straightforward for users. As well as this, UX testing found that the 'last X days' preset time feature in the export download, didnt correctly filter data over this time period. For simplicity, these presets were binned, keeping only the working custom time period filter, where users can filter the water quality data by their own time dates.
+
+An issue in the alerts page found inconsistent wording around sensor_fault and water level alerts. This was corrected so the filter was consistently named sensor_fault.
+
+Finally, traffic light colours were added to the main dashboard readings to make it easier to quickly identify whether water reading values were normal, warning, or critical. This linked back to the original wireframe plans and helped improve readability for less technical users such as the Lebo Xhosa persona
+
+
+<img width="2508" height="1214" alt="image" src="https://github.com/user-attachments/assets/bf3b59bf-f51b-4a7c-bcf0-e3c4fea6af1f" />
+<img width="2364" height="904" alt="image" src="https://github.com/user-attachments/assets/fa478310-1d47-44c6-9774-40f77949d216" />
+<img width="1044" height="451" alt="image" src="https://github.com/user-attachments/assets/ad1066af-bbf0-482e-b0f7-9952a5a98960" />
 
 
 
