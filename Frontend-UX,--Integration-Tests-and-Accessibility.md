@@ -735,6 +735,14 @@ A before and after can be seen below:
 <img width="900" height="600" alt="image" src="https://github.com/user-attachments/assets/8ba6050c-53d7-40fc-861b-771f7a329e10" />
 
 
+## Alert Filter Wording Improvements
+
+During UX Test P1, it was also noticed that the alert sensor filter wording was slightly inconsistent. The filter button displayed 'Water Level', whilst some alert results displayed 'Sensor Fault' instead, which caused slight confusion when identifying the measurement type.
+
+The wording was updated afterwards so the filter labels and displayed results matched more consistently across the interface
+
+<img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/a5a7143e-6b8c-4c24-b696-9f47a19d455d" />
+
 
 
 
