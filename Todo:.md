@@ -7,7 +7,6 @@ To do:
 - INtegration Tests as well as checking dodgy data inputs dont work (such as a ph of a ridiculous scale)
 - Use WAVE Accessibility Tool to check for WCAG Errors making sure that theres none
 - Add dashboard pics to poster
-- Add meeting notes minutes
 - Double check any errors in the wiki
 - Double check formatting is consistent and anything bait by my man Claude
 
