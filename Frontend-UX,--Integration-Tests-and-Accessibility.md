@@ -767,6 +767,10 @@ After the main UX testing and UI improvements were completed, both participants 
 The goal of this final check was to see whether the improvements actually helped usability and addressed the original concerns raised during testing
 
 
+#accessibility features
+
+Web app is fully keyboard navigable and screen reader works for those who are visually impaired. Also supports Mobile/tbalet use for this who don't have access to a desktop. Web page features high contrast colour scheme so that users in bright areas can still use it comfortably
+
 
 ## P1 Follow Up Feedback (Technical / Research Focused User)
 
