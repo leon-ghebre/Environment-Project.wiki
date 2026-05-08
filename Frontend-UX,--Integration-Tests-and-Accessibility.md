@@ -767,7 +767,7 @@ After the main UX testing and UI improvements were completed, both participants 
 The goal of this final check was to see whether the improvements actually helped usability and addressed the original concerns raised during testing
 
 
-#accessibility features
+# accessibility features
 
 Web app is fully keyboard navigable and screen reader works for those who are visually impaired. Also supports Mobile/tbalet use for this who don't have access to a desktop. Web page features high contrast colour scheme so that users in bright areas can still use it comfortably
 
@@ -808,6 +808,14 @@ The participnt also mentioned that the colours helped important readings stand o
 The updated dashboard improvements helped make the system more understandable for non technical users and improved quick readability of important information, important for someone like Lebo. 
 
 
+# Final Addition
+
+As a final change, based off feedback from P2, the mobile designs were updated to look a bit less cluterred, especially in terms of graphing. This should further help someone like Lebo Xhosa, who might need to access the site on a different device such as a mobile. The layout is much cleaner and accessible.
+
+<img width="875" height="816" alt="image" src="https://github.com/user-attachments/assets/491da43e-f6e9-49d5-93c7-40cefc369e4c" />
+<img width="940" height="790" alt="image" src="https://github.com/user-attachments/assets/8e08a50d-700c-44f5-8435-6b9f276d1954" />
+<img width="825" height="827" alt="image" src="https://github.com/user-attachments/assets/81f43d14-6d84-40e8-8bde-446023b70f69" />
+<img width="833" height="858" alt="image" src="https://github.com/user-attachments/assets/82e3b89e-9749-46ad-b72f-603c8452fbbd" />
 
 
 
