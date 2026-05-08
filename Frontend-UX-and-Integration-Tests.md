@@ -1,0 +1,458 @@
+UX accessibility test 
+
+Job stories: 
+
+Story 1 - Keyboard Navigation 
+
+When I cannot use a mouse, 
+I want to navigate all controls using only the keyboard, 
+So I can complete tasks independently, 
+Because relying on a mouse input creates accessibility barriers. 
+
+ 
+
+Story 2 - Screen Reader Clarity 
+
+When I use a screen reader, 
+I want controls and forms to have labels, 
+So I understand what actions are available, 
+Because ambiguous labels make it harder to understand. 
+
+ 
+
+Test:  using screen reader 
+
+Observation: Participant could not fully navigate page as some labels were ambiguous  
+
+Severity: high 
+
+ 
+
+Test: Keyboard only 
+
+Observation: Participant struggled to navigate effectively using keyboard and got stuck. 
+
+Severity: high 
+
+ 
+
+Improvement plan: 
+
+Improve all labels so that they accurately describe features 
+Make sure layout is keyboard accessible  
+
+
+
+# Integration Testing
+
+These tests were used to check that the different parts of the system worked together properly, including the frontend, backend routes, database queries, alerts system, graphs, filtering, and CSV export features
+
+The tests were also linked back to the personas and user stories so the testing stayed focused on actual user needs rather than only technical behaviour
+
+***
+
+## Test 1 - Dashboard Site Selection
+
+**Description:**  
+Checks that changing the selected monitoring site updates the whole of the main dashboard, including the latest readings and trend graph
+
+**Persona / User Story Link:**  
+Supports a farmer like Lebo, who needs to compare different water sources quickly, and a researcher like Jack, who needs to view readings from multiple monitoring sites. Links to US01 and US07 
+
+**Expected Result:**  
+When a different site is selected, the latest sample time, pH, turbidity, water level, water temperature, and trend graph should update to match that site
+
+**Success Criteria:**  
+Pass if all displayed values and the graph update correctly for the selected site, with no old site data left visible
+
+**Actual Result:**  
+Changing the selected site updated the dashboard readings and trend graph corretcly
+
+**Pass/Fail:** Pass
+
+
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/ff0cbe20-d570-45f3-b378-154824415980" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/ccd3eae3-7b8d-4a84-aaea-e8837c917ce1" />
+
+---
+
+## Test 2 - Dashboard Hourly and Daily Trend View
+
+**Description: **  
+Checks that the main dashboard graph changes correctly when switching between the hourly and daily trend views
+
+**Persona / User Story Link:**  
+Supports a researcher like Jack and a public health officer like George, as both need to understand whether changes are short term fluctuations or longer term trends. Links to US03 and US10 
+
+**Expected Result:**  
+The graph should reload using the selected time grouping while keeping the selected site the same
+
+**Success Criteria:**  
+Pass if the chart updates correctly and does not crash or show broken data 
+
+**Actual Result:**  
+Switching between hourly and daily view updated the graph correctly while keeping the selected site the same
+
+**Pass/Fail:** Pass
+
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/effcd8e8-d145-4503-b69e-754e44a07a44" />
+
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/b8c43077-b125-4565-b917-0bf8213b4def" />
+
+
+
+---
+
+## Test 3 - Navigation Between Main Pages
+
+**Description: **  
+Checks that the user can move between Dashboard, Alert Log, Advanced Graphs, and Export using the page seletcor easily
+
+**Persona / User Story Link:**  
+Supports all main users because each persona mainly uses different parts of the system. Lebo mainly needs the dashboard and alerts, George needs the alert log, and Jack needs advanced graphs and export 
+
+**Expected Result:**  
+Each selected page should load the correct interface and keep consistent styling and navigation
+
+**Success Criteria:**  
+Pass if every page opens correctly with no broken layout or navigation issue
+
+**Actual Result:**  
+The page selector successfully opened all pages without any issues
+
+**Pass/Fail:** Pass
+
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/b5b1acb9-b824-4d87-9b52-145c207fbd8d" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/bd1562aa-8294-4a66-ac1a-9fa751e322a5" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/1fd3a893-b402-41e1-a20c-e6f411297fc5" />
+<img width="400" height="200" alt="image" src="https://github.com/user-attachments/assets/bb7e407b-8546-47b9-91ec-80d5c86ccace" />
+
+
+---
+
+## Test 4 - Alert Log Loads Stored Alerts
+
+**Description: **  
+Checks that alert events generated from water quality readings are displayed correctly in the Alert Log page
+
+**Persona / User Story Link:**  
+Supports a public health officer like George, who needs to quickly identify warning and critical contamination risks, and a farmer like Lebo, who needs obvious alerts before using unsafe water. Links to US08 and US09
+
+**Expected Result:**  
+The Alert Log should show total alerts, critical count, warning count, date period, and alert rows containing site, sensor, time, and severity
+
+**Success Criteria:**  
+Pass if alert totals and table rows load correctly from stored alert data
+
+**Actual Result:**  
+Was all loaded correctly
+
+**Pass/Fail:** Pass
+
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/d9dac342-a594-49a5-a16f-2abbebe874d9" />
+
+
+---
+
+## Test 5 - Alert Site Filter
+
+**Description:**  
+Checks that filtering alerts by site updates the alert table and alert summary counts
+
+**Persona / User Story Link:**  
+Supports George, who may need to assess risk in a particular location, and Jack, who may need to investigate specific monitoring sites. Links to US02 and US09
+
+**Expected Result:**  
+Selecting Upstream, Downstream, or Reservoir should only show alerts from that site
+
+**Success Criteria:**  
+Pass if every visible alert row matches the chosen site and the total alert count updates correctly
+
+**Actual Result:**  
+Selecting a site updated the table and summary counts correctly and only displayed alerts from the chosen location
+
+**Pass/Fail:** Pass
+
+
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/1ac7d2fa-0fb7-4dba-bbf2-71ace204d2be" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/551db3ba-d00c-48a0-ba66-15d4c30d67e5" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/d8f46638-4505-470e-a848-6a3f9e08b84d" />
+
+
+---
+
+## Test 6 - Alert Severity Filter
+
+**Description: **  
+Checks that the severity filter correctly separates warning and critical alerts
+
+**Persona / User Story Link:**  
+Supports George, who needs to prioritise urgent contamination risks under time pressure. Links to US11
+
+**Expected Result:**  
+Selecting Warning should only show warning alerts. Selecting Critical should only show critical alerts
+
+**Success Criteria:**  
+Pass if the table only contains alerts with the selected severity and the high + medium severity counts update correctly
+
+**Actual Result:**  
+The severity filter updated correctly and only displayed alerts matching the selected severity
+
+**Pass/Fail:** Pass
+
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/b58c796f-86a3-4b3f-8a7d-c7ab670d430f" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/8910c7e2-8304-4e0f-bee3-5685cbf4fee0" />
+
+
+---
+
+## Test 7 - Alert Sensor Filter
+
+**Description: **  
+Checks that sensor buttons filter the alert table by measurement type
+
+**Persona / User Story Link:**  
+Supports George and Jack, as both may need to investigate a specific contamination indicator such as turbidity or conductivity. Links to US09 and US10
+
+**Expected Result:**  
+Selecting only Conductivity should hide pH, turbidity, and water level alerts, and only show conductivity alerts
+Vice versa for the rest and all other possible combinations
+If no filters are selected then no data should be returned
+
+**Success Criteria:**  
+Pass if every visible row matches the selected sensor and the totals update to reflect the filtered result
+
+**Actual Result:**  
+Selecting a sensor filter updated the table correctly and only displayed matching alerts
+
+**Pass/Fail:** Pass
+
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/7bb33e66-ce07-4028-9475-2c11ea85e9b3" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/02b8b868-7ee9-493d-8e30-f9382235d910" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/84f85b71-d046-40e9-b557-e6bc47b4f20d" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/76b25061-1ea9-4eb9-969b-2649fbcbac85" />
+
+ 
+Note: While testing, one wording issue was noticed where the filter label of 'Water Level' and displayed result wording did not fully match, as 'Sensor Fault' was displayed.  The filtering still worked correctly, but the wording could potentially confuse users slightly
+
+---
+
+## Test 8 - Alert Date Range Filter
+
+**Description: **  
+Checks that alert results update when the user changes the date range.
+
+**Persona / User Story Link:**  
+Supports Jack and George because both need to investigate whether abnormal readings are isolated events or part of a developing trend. Links to US02 and US10 
+
+**Expected Result:**  
+Changing the From and To dates should update the alert table and the period shown at the top
+
+**Success Criteria:**  
+Pass if all visible alerts fall within the selected date range and no out of range alerts are show
+
+**Actual Result:**  
+Changing the date range updated the table and summary period correctly. Invalid or empty date ranges displayed no matching alerts rather than crashing the page
+
+**Pass/Fail:** Pass
+
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/8d8df76b-e927-47f3-a8ac-e746a70cd104" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/345f3cc7-86e9-4c75-8e30-306900a86901" />
+
+Note: When a from date is later than an end date, an error dosent occur and instead data is just displayed up until the end date 
+
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/9bd67484-f368-4804-9f06-64e6856d6cbb" />
+
+Note: The date inputs prevent invalid dates from being typed manually, and also include a clickable calendar selector to make choosing dates easier
+
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/822bd44f-dedb-408f-ab8d-a3fe73376af4" />
+
+
+
+
+
+
+
+
+---
+
+## Test 9 - Advanced Graph Site and Sensor Selection
+
+**Description: **  
+Checks that the advanced graph uses the selected site, date range, and sensor choices together.
+
+**Persona / User Story Link:**  
+Supports a researcher like Jack, who needs to compare measurements and investigate patterns across different sites and sensor types. Links to US02 and US03.
+
+**Expected Result:**  
+Changing the site or selected sensors should update the graph to only show the chosen data
+If no filters or valid filters are added then no data should be presented
+
+**Success Criteria:**  
+Pass if the graph legend and plotted data match the selected site and selected sensors
+
+**Actual Result:**  
+Changing the selected site and sensors updated the graph correctly and the legend matched the displayed data, with nothing being presented when no filters or valid filters were chosen
+
+**Pass/Fail:** Pass
+
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/1a487753-bb74-4823-ad42-afcf3f70c09a" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/29aa8ea5-34f0-448c-9018-06ede1a73ffc" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/bd47cb7e-51a6-4ba2-b1fb-905a1bf1b72e" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/1b270ba7-e16f-40de-ab07-06210d64d538" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/fb2ffbdb-a1d2-4e56-8340-91426a4858bb" />
+
+
+
+
+
+
+
+---
+
+## Test 10 - Advanced Graph Type
+
+**Description:**  
+Checks that the same filtered data can be displayed using different chart types (line, bar and scatter)
+
+**Persona / User Story Link:**  
+Supports Jack, as different graph types can make environmental patterns easier to interpret. Links to US003
+
+**Expected Result:**  
+Switching between line, bar, and scatter should redraw the chart using the selected graph type while keeping the same filters and same data
+
+**Success Criteria:**  
+Pass if each graph type renders correctly and remains readable
+
+**Actual Result:**  
+All graph types rendered correctly and kept the same selected filters and data. The graph zoom feature also helped improve readability when multiple measurements were displayed together , especially with bar charts (on 3rd screenshot)
+
+**Pass/Fail:** Pass
+
+
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/e01083f0-4881-4c6d-ac35-596c898ac182" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/70a5d4cc-a715-4772-a92c-77d2062c6091" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/78517aee-dd11-42f3-8cf0-11f221e2d3fa" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/137284f4-c74a-446d-bcab-c079f35839cf" />
+
+
+
+
+
+
+---
+
+## Test 11 - CSV Export With Site and Date Filters
+
+**Description:**  
+Checks that the export page downloads a filtered CSV file based on the selected site and period
+
+**Persona / User Story Link:**  
+Supports a researcher like Jack, who needs to export filtered datasets for external analysis tools. Links to US04
+
+**Expected Result:**  
+Selecting a site and date range, then clicking Download CSV, should download a CSV containing the matching data only
+
+**Success Criteria:**  
+Pass if the CSV downloads successfully, includes timestamps, site IDs and measurement values, and only contains rows for the selected site and period
+
+**Actual Result:**  
+The CSV downloaded correctly and contained the expected filtered data and measurement values from the date period
+
+**Pass/Fail:** Pass
+
+<img width="1000" height="300" alt="image" src="https://github.com/user-attachments/assets/316b1067-a6bd-4add-a9f9-450b8e4b5747" />
+<img width="1000" height="300" alt="image" src="https://github.com/user-attachments/assets/91412194-c195-470d-9ff6-6e62b58cb9cd" />
+
+
+**Notes:**  
+The exported filename did not include the selected site name, although the exported data itself was correctly filtered 
+
+---
+
+## Test 12 - Empty or No Data State
+
+**Description:**  
+Checks that the system handles filters that return no matching readings
+
+**Persona / User Story Link:**  
+Supports Jack and George because both rely heavily on filtering data, and the system should clearly explain when no data exists instead of appearing broken. Links to US02 and US09 
+
+**Expected Result:**  
+Selecting a date range or filter combination with no data should show a clear no data message
+
+**Success Criteria:**  
+Pass if the page remains usable, no crash occurs, and the user is clearly told there is no data available 
+
+**Actual Result:**  
+When no matching data existed, the page stayed usable and displayed an empty/no data state correctly 
+
+**Pass/Fail:** Pass
+
+
+
+
+
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/68b9aed8-b273-49e1-bb37-11c8db28e860" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/66e9b8db-ff64-4460-97de-290e34a0c3e8" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/f5ba51e5-b021-4bbd-adac-5543d74f4e20" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/ccdf46b4-b741-4c96-84eb-086cb02f3910" />
+
+
+---
+
+## Test 13 - Mobile / Responsive Layout
+
+**Description:**  
+Checks that the pages still work on a mobile or different layout to a PC, using Chrome Dev Tools to simulate this
+
+**Persona / User Story Link:**  
+Supports a farmer like Lebo, who may need to check water quality while away from a desktop. Links to US05 and US07
+
+**Expected Result:**  
+Dashboard cards, dropdowns, alert filters, graphs, and export controls should stack or resize properly
+
+**Success Criteria:**  
+Pass if the user can still navigate, filter, read key values, view alerts, and export data without the layout breaking
+
+**Actual Result:**  
+An iPad Mini and iPhone SE layout were used to simulate tablet and mobile devices accessing the system. On an iPad sized screen, the dashboard remained fully usable, with cards, filters, alerts, and navigation resizing correctly. Smaller devices such as the iPhone were still functional, although some features such as graphs became more cramped and harder to read due to the reduced screen space.
+
+Offline behaviour was also tested using the browser device tools. While live graphs stopped updating without a connection, the latest dashboard readings and alert information still remained visible, helping support low connectivity use cases for users such as Lebo.
+
+Although some responsive layout improvements could still be made, the main workflows of the system remained accessible and functional across different screen sizes.
+
+**Pass/Fail:** Pass
+
+
+
+<img width="400" height="400" alt="image" src="https://github.com/user-attachments/assets/bb3d0ef7-21a9-4f25-8f0a-6fb22cb03eed" />
+<img width="400" height="400" alt="image" src="https://github.com/user-attachments/assets/ef262b83-f9e1-4134-bd49-422258979e45" />
+<img width="400" height="400" alt="image" src="https://github.com/user-attachments/assets/adbdc98e-d383-4e35-aeb3-45419433a897" />
+<img width="400" height="400" alt="image" src="https://github.com/user-attachments/assets/2e44a49e-fc3c-4ddc-8852-0ae1369153ff" />
+<img width="400" height="400" alt="image" src="https://github.com/user-attachments/assets/90f5a216-4180-486c-9705-e2e38b5281ac" />
+
+
+
+
+
+---
+
+## Overall Result
+
+
+Overall, the integration testing showed that the main workflows of the system worked correctly across the frontend, backend, database, alerts system, graph rendering, filtering, and CSV export functionality.
+
+The testing also helped identify a few smaller usability issues, mainly around wording consistency, mobile graph readability, and export filename formatting. These did not affect the core functionality of the system, but were recorded as possible future improvements.
+
+By linking the tests back to personas and user stories, the testing stayed focused on real user workflows rather than only the technicalities
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
