@@ -446,6 +446,122 @@ Overall, the integration testing showed that the main workflows of the system wo
 The testing also helped identify a few smaller usability issues, mainly around wording consistency, mobile graph readability, and export filename formatting. These did not affect the core functionality of the system, but were recorded as possible future improvements.
 
 By linking the tests back to personas and user stories, the testing stayed focused on real user workflows rather than only the technicalities
+
+
+# UX Testing
+
+As well as integration testing, some UX testing was also carried out to see how real users interacted with the system and whether the pages were actually easy to use. The aim of these tests was not just to check if features worked, but also to see how users naturally navigated the site, understood the data, used filters, and reacted to different layouts and workflows, as well as their thoughts and feelings.
+
+The UX tests were based around realistic tasks linked to the project personas and user stories, such as analysing trends and filtering alerts. Notes were recorded during testing based on navigation behaviour, comments made by the participant, any confusion or mistakes noticed, and overall feedback about the interface.
+
+The tests below focus more on the overall usability and user experience of the system
+
+
+***
+
+
+# UX Test 1 - Technical User / Researcher Style User
+
+This UX test was carried out using a more technical style user, similar to the Jack Wilshere researcher persona. The participant was comfortable using dashboards, graphs, filters, and exported datasets, so the main focus was on workflow, readability, graph usability, and how easy the system was to analyse data with.
+
+---
+
+## Task 1 - Investigating Water Quality Trends
+
+### Task
+
+The participant was asked to investigate trends and compare measurements using the Advanced Graphs page, including changing sensors, graph types, and interacting with the graph itself
+
+### Observations and Notes
+
+- The participant immediately navigated to the Advanced Graphs page without needing instructions and found it within a few seconds
+- They said the colour coding worked really well between the filters and graph lines, making the graph easier to understand
+
+> "Its very easy to filter things by the sensors, the colour coding is really good and translates well to the graph with the lines"
+
+- When lots of measurements were shown together, they noticed that some values such as light level could dominate the graph visually
+- They liked that measurements could easily be turned on and off to reduce clutter and make smaller readings easier to analyse
+- Different graph types were also tested, and they mentioned that bar charts sometimes made comparisons easier to understand
+- The graph zoom feature was discovered naturally and was viewed very positively
+
+> "Theres a lot of data so things can be hard to see in some cases, so its really good you can zoom in on the graph itself"
+
+- They also liked that the graph automatically reset after zooming instead of needing a manual refresh
+- Hover tooltips were used naturally to inspect more precise values
+- The PNG export feature was also discovered without prompting and was viewed positively as it exported the graph and legend properly instead of needing screenshots (as shown below)
+
+<img width="1126" height="380" alt="newplot" src="https://github.com/user-attachments/assets/01f1c2b3-9016-4bcd-ae0d-abbe60b635dd" />
+
+
+### Feedback / Improvements
+
+- The participant suggested that plotting multiple monitoring sites together could improve comparison workflows for researchers
+- Overall the participant found the page clean, easy to use, and useful for analysing larger datasets
+
+
+## Task 2 - Investigating Alert Data
+
+### Task
+
+The participant was asked to use the Alert Log page to investigate contamination risks using the different filters
+
+### Observations and Notes
+
+- The participant again found the page quickly without needing instructions
+- They commented positively on the coloured filter buttons and said the colour scheme made the filters easier to understand
+- Different filter combinations were tested naturally without any real confusion
+- They particularly liked that the severity dropdown colour coded warning and critical alerts
+- The participant also noticed the alert summary section at the top of the page and mentioned that it was useful for quickly understanding how many issues were present 
+- While testing the sensor filters, they noticed that the "Water Level" filter displayed "Sensor Fault" within the results table
+- Although the filtering itself worked correctly, they mentioned that this wording was slightly confusing regarding what the alert actually referred to
+
+### Feedback / Improvements
+
+- The participant suggested that the coloured severity styling used in the dropdown could also be applied within the alert results themselves, to stand out a bit more
+- The wording inconsistency between "Water Level" and "Sensor Fault" was noted down as a possible future UX improvement
+
+<img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/608f2871-e85c-4c78-b24b-be51e8de07b9" />
+
+<img width="600" height="200" alt="image" src="https://github.com/user-attachments/assets/01ee4211-ca8b-40ea-bec2-d813dba40f0c" />
+
+
+
+
+## Task 3 - Exporting Data
+
+### Task
+
+The participant was asked to export filtered water quality data using the Export page
+
+### Observations and Notes
+
+- The participant commented positively on the overall colour scheme and layout consistency of the system
+- They successfully navigated to the Export page without assistance
+- One thing they pointed out was that the export controls felt slightly small and positioned heavily to one side rather than more centrally on the page.
+- The export settings themselves were easy to understand and use
+- They first attempted to export the last 90 days of upstream data and were impressed that the CSV correctly contained only upstream site data
+- However they then realised that the preset date range filter had not updated the exported data correctly
+- The participant suggested that this should either be fixed or explained more clearly if preset ranges were only intended to export full site data 
+- Custom date filtering was then tested and worked correctly, which the participant responded very positively to 
+- The exported filename was also praised because it included the selected date period, making exported datasets easier to identify afterwards 
+
+### Feedback / Improvements
+
+- The preset quick range export filters were identified as an area needing refinement or clarification 
+- The participant also suggested slightly improving the positioning and sizing of the export controls to make the layout feel more balanced 
+
+
+<img width="600" height="200" alt="image" src="https://github.com/user-attachments/assets/cfc14509-b5b3-42cb-bd8b-4fb310785244" />
+
+
+
+---
+
+# Overall UX Findings
+
+Overall, the participant found the system easy to navigate and straightforward to use, especially when working with larger datasets and graphs. Features such as the colour coded filters, graph interactions, hover tooltips, and export functionality were all viewed positively and suited the needs of a more technical user similar to the Jack Wilshere researcher persona.
+
+This testing also helped identify a few smaller usability issues and possible future improvements. These included wording inconsistencies within the alerts page, readability when lots of measurements are displayed together, and improvements to the preset export date range filters. Although these issues did not stop the system from functioning correctly, documenting them helped highlight realistic refinements that could improve the user experience further in future versions of the project.
  
 
  
@@ -456,3 +572,4 @@ By linking the tests back to personas and user stories, the testing stayed focus
  
 
  
+***
