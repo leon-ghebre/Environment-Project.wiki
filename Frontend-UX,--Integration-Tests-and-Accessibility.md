@@ -1,48 +1,3 @@
-UX accessibility test 
-
-Job stories: 
-
-Story 1 - Keyboard Navigation 
-
-When I cannot use a mouse, 
-I want to navigate all controls using only the keyboard, 
-So I can complete tasks independently, 
-Because relying on a mouse input creates accessibility barriers. 
-
- 
-
-Story 2 - Screen Reader Clarity 
-
-When I use a screen reader, 
-I want controls and forms to have labels, 
-So I understand what actions are available, 
-Because ambiguous labels make it harder to understand. 
-
- 
-
-Test:  using screen reader 
-
-Observation: Participant could not fully navigate page as some labels were ambiguous  
-
-Severity: high 
-
- 
-
-Test: Keyboard only 
-
-Observation: Participant struggled to navigate effectively using keyboard and got stuck. 
-
-Severity: high 
-
- 
-
-Improvement plan: 
-
-Improve all labels so that they accurately describe features 
-Make sure layout is keyboard accessible  
-
-
-
 # Integration Testing
 
 These tests were used to check that the different parts of the system worked together properly, including the frontend, backend routes, database queries, alerts system, graphs, filtering, and CSV export features
@@ -753,3 +708,33 @@ This focused on whether filters, dropdowns, and important controls could still b
 
 ### Feedback and Improvements
 The system still remained mostly usable when combining accessibility tools with keyboard navigation. Most filters and controls worked correctly, although sensor filter accessibility could still be improved to make the experience more consistent across all pages
+
+
+***
+
+# Improvements Based off UX Tests
+
+During the UX testing, a few smaller usability issues and interface improvements were identified. Some of these were adjusted afterwards to make the system clearer and easier to use for different users and personas
+
+## Export Page Layout Improvements
+
+During UX Test P1 (technical/research focused user similar to Jack), feedback was given that the export settings box felt fairly small and slightly off centre on the page compared to the rest of the interface. Although the export feature itself worked, the layout looked slightly awkward and not as polished as the other pages 
+
+The export section was updated afterwards by:
+
+- Increasing the size of the export settings panel
+- Moving the panel more centrally on the page
+
+This made the export page feel cleaner and more balanced.
+
+During the same UX test, it was also noticed that the preset date range options starting with 'Last' (last 7/14/30/90 days)  were not filtering data correctly. Restricting the export page to a custom date range removed this issue and made the export behaviour more reliable, especially for users such as Jack who may spend longer filtering and exporting datasets for analysis, and can't be wasting their time with incorrectly filtered datasets.
+
+A before and after can be seen below:
+
+<img width="900" height="200" alt="image" src="https://github.com/user-attachments/assets/6b264395-dd4a-48c1-a8eb-bbbd4f002e14" />
+<img width="900" height="600" alt="image" src="https://github.com/user-attachments/assets/8ba6050c-53d7-40fc-861b-771f7a329e10" />
+
+
+
+
+
