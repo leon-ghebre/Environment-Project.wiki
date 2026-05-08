@@ -51,7 +51,7 @@ This supports users who need to focus on one water source at a time rather than 
 
 ---
 
-### 2. `filterAlerts` — Severity Filter
+### 2. `filterAlerts` - Severity Filter
 
 These tests verify that warning and critical alerts are separated correctly.
 
@@ -71,7 +71,7 @@ Severity filtering is important because users under time pressure should be able
 
 ---
 
-### 3. `filterAlerts` — Date Range Filter
+### 3. `filterAlerts` - Date Range Filter
 
 These tests verify that alerts outside the selected date range are removed.
 
