@@ -15,7 +15,7 @@ Add incremental changes to wireframes here with annotations of key design choice
 - Clear separation between the main dashboard, and alerts and analysis pages, will help improve usability and flow
 
 
-This initial wireframe focused on keeping the interface simple and easy to navigate for non technical users, while still supporting more advanced analysis features for researchers and public health officers. It was planned to add colour coded status indicators (green, amber, red) to help users quickly identify the difference between the different alerts. Meeting WCAG contrast guidelines was also a priority however colours at this stage was not disscussed. 
+This initial wireframe focused on keeping the interface simple and easy to navigate for non technical users, while still supporting more advanced analysis features for researchers and public health officers. It was planned to add colour coded status indicators (green, amber, red) to help users quickly identify the difference between the different alerts. Meeting WCAG contrast guidelines was also a priority however colours at this stage was not properly finalised
 
 
 
