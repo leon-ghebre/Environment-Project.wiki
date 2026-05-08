@@ -671,3 +671,85 @@ The system remained usable on smaller mobile layouts, especially for simple work
 Overall, the less technical participant was still able to use the main parts of the system without needing much explanation. Features such as the colour coding, filtering, dropdowns, and simple dashboard layout helped make the system feel relaxed and easy to navigate
 
 This testing also highlighted a few useful improvements that could make the system even clearer for non technical users, such as stronger visual indicators for safe and unsafe readings, slightly cleaner mobile graph layouts, and improvements to handling large alert tables. However despite this, the participant was still able to complete all main tasks successfully and understood for the most part the most important information the system was presenting
+
+
+
+***
+
+
+
+
+# UX Test 3 – Accessibility and Keyboard Navigation Testing
+
+This UX test focused on accessibility features within the system, mainly looking at keyboard navigation and screen reader behaviour. The testing checked whether important workflows could still be completed without relying fully on a mouse
+
+The aim was to see whether users could still move around the system, understand important information, as well as use the main features in an accessible way, so the app could be as inclusive as possible
+
+---
+
+## Task 1 – Keyboard Only Navigation
+
+### Description
+The participant was asked to navigate around the system using only the keyboard. This included:
+- changing monitoring sites
+- changing graph views
+- moving between pages
+- using filters
+- exporting CSV data
+
+The mouse was not used during this task.
+
+### Notes and Observations
+- Started by changing the monitoring site as the dropdown was immediately visible near the top of the dashboard
+- Successfully changed sites and saw the dashboard update correctly
+- Used Enter and arrow keys to move through dropdown options
+- Successfully changed between hourly and daily trend graph views
+- Managed to move between pages without issues
+- Was able to export a custom date range CSV fairly easily using only keyboard controls
+- The only main issue found was that the sensor filter buttons in the Alert Log and Advanced Graphs pages could not properly be toggled using keyboard navigation alone
+
+### Feedback and Improvements
+Most important workflows could still be completed successfully using keyboard only navigation. Dropdowns, page navigation, and exporting worked well, although sensor filter accessibility could still be improved for users relying only on keyboard input
+
+<img width="900" height="155" alt="image" src="https://github.com/user-attachments/assets/1d80ee86-9542-42c6-80e1-82725146c4f9" />
+
+
+---
+
+## Task 2 – Screen Reader Testing
+
+### Description
+The participant used the NVDA screen reader to navigate around the dashboard and alerts pages. The testing focused on whether measurements, buttons, filters, and readings were announced clearly and in a sensible order 
+
+### Notes and Observations
+- All dashboard measurements and filter boxes were read out correctly
+- The screen reader also announced safe ranges shown underneath the measurements
+- Participant mentioned that it could still be slightly awkward hearing the measurement value and then separately hearing the safe range underneath
+- Suggested it might be easier if the dashboard directly announced whether readings were safe or unsafe
+- Graph content itself was not read out by the screen reader
+- Sensor filters correctly announced both the sensor name and whether the filter was checked or unchecked
+- If nothing was selected for a short period, the screen reader announced the number of alerts and selected date period automatically, which worked well
+- Alert readings and table information were successfully read out
+
+### Feedback and Improvements
+The screen reader testing showed that most important dashboard and alert information remained accessible. Filters and readings were announced clearly, although graphs themselves were not accessible through screen reader navigation. More direct spoken feedback around safe and unsafe readings could also maybe improve usability further 
+
+---
+
+## Task 3 – Accessibility While Filtering
+
+### Description
+The participant tested filtering and navigation features while combining keyboard navigation with the screen reader
+
+This focused on whether filters, dropdowns, and important controls could still be accessed properly
+
+### Notes and Observations
+- Successfully used the export page using accessibility tools
+- Successfully changed dashboard sites and hourly/daily graph views
+- On the Alerts and Advanced Graphs pages, site and date filters still worked correctly
+- Sensor filters on these pages still couldnt properly be controlled using keyboard only navigation
+- Sensor filters could still be accessed when using the screen reader alongside keyboard controls
+- Despite some filtering limitations, most of the important workflows still remained accessible
+
+### Feedback and Improvements
+The system still remained mostly usable when combining accessibility tools with keyboard navigation. Most filters and controls worked correctly, although sensor filter accessibility could still be improved to make the experience more consistent across all pages
